@@ -1,4 +1,4 @@
-<small>Projects</small><h1>Choose the code Loop starts from</h1>
+<small>Your first project</small><h1>Choose the code Loop starts from</h1>
 <p class="lead">A project connects one repository to a workflow. Each work item gets its own Git history, conversation and decisions.</p>
 <h2>Start with a Git URL</h2>
 <p>Choose <strong>Projects → Add project</strong>. Paste the Git repository URL, check the suggested name and save. Loop prepares separate Git storage and uses its default workflow. Use <strong>Advanced</strong> to select another workflow file or override publication defaults.</p>
@@ -14,3 +14,8 @@
 <h2>Change project settings</h2>
 <p>Open the project’s <strong>Settings</strong> to change its source selector, workflow or publication destinations. If another window saved first, reload and reapply your changes. Once a project has work, use a new project for a different repository.</p>
 <p>New items and follow-ups capture the current workflow, roles, instructions and model settings. An active cycle keeps its snapshot. Publication destinations are captured separately on the first push attempt.</p>
+<h2>Start one small change</h2>
+<ol><li>Pick a change you can verify locally. Run the project’s test command on the starting revision and confirm it passes.</li>
+<li>Open <strong>Work items → New work item</strong>. In <strong>The work</strong>, describe the behaviour to change, what must stay the same and how to demonstrate the result.</li>
+<li>Enter a <strong>Verification command</strong> that works from a fresh checkout. For an npm project with a lockfile and test script, try <code>npm ci &amp;&amp; npm test</code>. Confirm the repository, workflow and model before starting. Agent turns can incur charges.</li>
+<li>Open <strong>Workflow</strong> and select the current step. Check that the input commit matches the revision you intended. In the default factory, the first result is a proposal. <a href="../work-items/">Guide the item</a> from there.</li></ol>

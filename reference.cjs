@@ -18,7 +18,7 @@ for(const [name,step] of Object.entries(steps)){
 let at=start;
 for(const event of ['review_requested','completed','approved','review_requested','failure','review_requested','success','ready_for_human','accepted'])at=steps[at].on[event];
 assert.equal(at,'complete');
-const path='docs/reference/index.html',html=fs.readFileSync(path,'utf8');
+const path='docs/default/index.html',html=fs.readFileSync(path,'utf8');
 assert(html.includes('<!--routes-->'));
 fs.writeFileSync(path,html.replace(/<!--routes-->[\s\S]*?<!--endroutes-->/,()=>'<!--routes-->\n'+rows+'<!--endroutes-->'));
 for(const step of ['review_changes','acceptance'])assert.equal(steps[step].on.visual_proof_required,'visual_proof');

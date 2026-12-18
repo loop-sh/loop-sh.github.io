@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human decisions · Loop docs</title>
+<meta name="description" content="Use a human step where a person needs to weigh a tradeoff. Give the operator a clear question, the evidence to inspect and a route for each answer.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Human decisions <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/" aria-current="page">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="decisions">
+<small>09 / Human decisions</small><h1>Put a person on a decision</h1>
+<p>Use a human step where a person needs to weigh a tradeoff. Give the operator a clear question, the evidence to inspect and a route for each answer.</p>
+<h2>Ask whether to take on a request</h2>
+<p>In the supplied factory, <code>project_owner</code> is a human actor and <code>owner</code> is a role. To triage new work before planning, add this step under <code>steps</code> and change <code>start</code> to <code>triage</code>.</p>
+<div class="file"><div>Inside steps <button data-copy>Copy step</button></div><pre>  triage:
+    actor: project_owner
+    role: owner
+    instructions:
+      text: Is the request in scope and testable?
+    on:
+      proceed: proposal
+      decline: fail</pre></div>
+<p>If you also added the <a href="../authoring/">repository check</a>, keep <code>start: triage</code> and use <code>proceed: check_source</code> to run the check after the decision.</p>
+<p>Open <strong>Waiting on people</strong>, select the item and read the request. Proceed starts planning and can incur model charges. Decline ends this item as failed. If the task is unclear, leave a note and keep the decision open.</p>
+<h2>Decide what each answer means</h2>
+<p>Use a distinct outcome for a business decision such as triage. Reserve <code>approved</code> for agreeing to a reviewed proposal and <code>accepted</code> for signing off on a specific revision. Sending a message or requesting review does neither.</p>
+<p>Route a request for changes to the job that can address it. Explain what you observed and what evidence would resolve the concern. If the change affects the scope, revisit the plan. If it affects only the implementation, rerun the checks on the new commit.</p>
+<p>Keep publication separate. A person can <a href="../delivery/">take a delivery</a> without giving the factory permission to publish it.</p>
+</section>
+<footer><a rel="prev" href="../agents/"><span>← Previous</span>Configure agents</a><a rel="next" href="../checks/"><span>Next →</span>Verification</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

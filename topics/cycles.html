@@ -1,0 +1,12 @@
+<small>Work and revisions</small><h1>What belongs to a work item?</h1>
+<p>A project connects a source repository to a workflow. A work item is one request against that project. Its URL stays the same as the code changes, the team revises the plan or you ask for follow-up work.</p>
+<h2>One request, several revisions</h2>
+<p>A <strong>cycle</strong> starts with a commit and a snapshot of the factory configuration. A retry or a trip around a review loop stays inside the cycle. Starting a follow-up on an accepted delivery opens another cycle with the current project configuration.</p>
+<dl>
+<dt>Event</dt><dd>A record of something that happened, such as a message, a command finishing or a decision. Use Activity to reconstruct the order.</dd>
+<dt>Artifact</dt><dd>A result you can inspect, such as a proposal revision, a verification log or a recording. Open the producing step on the workflow map to find its evidence.</dd>
+<dt>Delivery</dt><dd>An accepted commit and its supporting record. You can retrieve it even after another cycle has started.</dd>
+</dl>
+<h2>Which evidence still applies?</h2>
+<p>Suppose you approve a reviewed plan and an implementer makes two commits. The plan can stay the same, but a passing test on the first commit tells you nothing about the second. Compare the commit shown in <strong>Changes</strong> with the one in Verification. If the plan itself changes, check its revision and review again.</p>
+<p>To compare cycles, select the earlier delivery and the current revision in <a href="../review/">Changes</a>.</p>

@@ -1,16 +1,36 @@
-<small>YAML reference</small><h1>Follow a transition</h1>
-<p>Find the current step, then look up its outcome on the left. The right column tells you where the work goes next. Expand a step to copy its definition into <code>steps</code>.</p>
-<p>The <a href="../runner.yaml" download>runner example</a> follows the factory’s seven steps with abbreviated instructions. The <a href="../workflow.yaml" download>Explore example</a> uses six steps and skips visual proof. For a real project, start with the complete <code>workflow.yaml</code> in your factory checkout.</p>
-<div class="routes"><!--routes--><!--endroutes--></div>
-<h2>When can I approve?</h2>
-<p>The runner checks that the latest proposal has been reviewed. Editing the plan can require another review even though <code>approved</code> remains in the YAML. At acceptance, check that verification and review cover the current commit, blocking findings are closed and any required <a href="../visual-proof/">visual proof</a> is available. The capture step returns to review.</p>
-<h2>Define a workflow</h2>
+<small>Workflow YAML</small><h1>Workflow file reference</h1>
+<p>Use YAML 1.2. Loop reads <code>on</code> as a string key. The root requires <code>version</code>, <code>start</code>, <code>environment</code>, <code>team</code> and <code>steps</code>. Only <code>integrations</code> is optional at this level. Unknown fields in configuration objects are rejected.</p>
+<p><a href="#environment">Environment</a> · <a href="#team">Team</a> · <a href="#steps">Steps</a> · <a href="#github">GitHub</a> · <a href="../default/">Complete example</a></p>
+<h2>Entry point</h2>
+<dl><dt>version</dt><dd>Set the format to <code>loop/v0</code>.</dd>
+<dt>start</dt><dd>Name an existing step. Step identifiers match <code>^[a-z][a-z0-9_]*$</code>. The names <code>complete</code> and <code>fail</code> are reserved for terminal results.</dd></dl>
+<h2 id="environment">Environment</h2>
 <dl>
-<dt>version and start</dt><dd>Use <code>loop/v0</code> and name the first step. Start step names with a lowercase letter, then use lowercase letters, digits or underscores. Reserve <code>complete</code> and <code>fail</code> for terminal outcomes.</dd>
-<dt>environment</dt><dd>Use <code>docker-sandboxes</code> for <code>sandbox</code>. An optional <code>template</code> selects a local image. List permitted hosts with ports and HTTP methods under <code>network.allow</code>. Check the <a href="../boundaries/">sandbox prerequisites</a> first.</dd>
-<dt>team.roles</dt><dd>Describe the assignment in <code>description</code>. Supply instructions as inline <code>text</code> or a <code>file</code> path relative to the workflow file.</dd>
-<dt>team.actors</dt><dd>Choose <code>kind: human</code> or <code>kind: agent</code>. For an agent, set <code>config.runtime</code> to <code>codex</code>, <code>provider</code> to <code>openai</code> and <code>model</code> to an available model. Effort levels are <code>low</code>, <code>medium</code>, <code>high</code> and <code>xhigh</code>.</dd>
-<dt>steps</dt><dd>Assign an actor and role, optionally with step instructions. A command step uses <code>run</code> with <code>success</code> and <code>failure</code> routes. Each <code>on</code> entry maps an outcome to another step or a terminal result.</dd>
-<dt>integrations.github</dt><dd>Older workflows can specify a GitHub destination here. For new projects, configure <a href="../github/">publishing in project settings</a>.</dd>
+<dt>environment.sandbox</dt><dd>Required execution backend. Use <code>docker-sandboxes</code> for the local setup.</dd>
+<dt>environment.template</dt><dd>Optional local image reference up to 300 characters. Supports a tag or SHA-256 digest. Omit for the sandbox default. See <a href="../boundaries/">Sandbox and network</a>.</dd>
+<dt>environment.network.allow</dt><dd>If you include <code>network</code>, supply a list under <code>allow</code>. Each rule needs a <code>host</code> (hostname, optional port 1–65535) and a nonempty <code>methods</code> list. Use GET, HEAD, POST, PUT, PATCH, DELETE or OPTIONS.</dd>
 </dl>
-<a class="jump" href="../../explore/#factoryCode">Try the shorter workflow in Explore →</a>
+<h2 id="team">Team</h2>
+<dl>
+<dt>team.roles.&lt;id&gt;</dt><dd>Requires a <code>description</code> string and an <code>instructions</code> object.</dd>
+<dt>instructions</dt><dd>Use exactly one nonempty string field, <code>text</code> for inline content or <code>file</code> for a path resolved relative to the workflow file. This shape also applies to step instructions.</dd>
+<dt>team.actors.&lt;id&gt;</dt><dd>Use <code>kind: human</code> alone for an operator. Use <code>kind: agent</code> with a <code>config</code> object for a model-backed actor.</dd>
+<dt>config</dt><dd>Set all four fields. <code>runtime</code> selects the agent program, <code>provider</code> selects the model service, <code>model</code> names a model and <code>effort</code> takes <code>low</code>, <code>medium</code>, <code>high</code> or <code>xhigh</code>. See <a href="../agents/">Configure agents</a> for a Codex and OpenAI configuration.</dd>
+</dl>
+<h2 id="steps">Steps</h2>
+<p>Each key in <code>steps</code> names one assignment or command. Both forms require <code>on</code>. Keep the forms separate.</p>
+<dl>
+<dt>Assignment</dt><dd>Supply <code>actor</code> and <code>role</code> IDs from the team. Optional <code>instructions</code> add context for this step. A human assignment waits for a decision. An agent can request a route or pause for guidance.</dd>
+<dt>Command</dt><dd>Supply a nonempty <code>run</code> string. Include both <code>success</code> and <code>failure</code> in <code>on</code>. See <a href="../checks/">Verification</a> for the shell environment.</dd>
+<dt>on</dt><dd>Map each outcome name to one step ID, <code>complete</code> or <code>fail</code>. Several outcomes can lead to the same destination. A loop can return to an earlier step. Give the operator a way to resolve repeated failures.</dd>
+</dl>
+<h2>Decisions and evidence</h2>
+<p>Use <code>approved</code> to record human approval of a reviewed plan. Use <code>accepted</code> with destination <code>complete</code> to create a delivery. A command alone cannot grant either decision. Check the <a href="../decisions/">human decision guide</a> and <a href="../default/">default routes</a> for examples.</p>
+<h2 id="github">GitHub integration</h2>
+<p>For project-managed publication, use <a href="../github/">project settings</a>. A workflow can also carry a destination under <code>integrations.github</code>.</p>
+<dl>
+<dt>repository</dt><dd>Required GitHub name in <code>owner/repository</code> form.</dd>
+<dt>base</dt><dd>Required base branch, up to 200 characters. Use a valid branch name such as <code>main</code>.</dd>
+<dt>secret</dt><dd>Required host credential name, up to 64 characters. Begin with a letter and use letters, digits, underscores or hyphens. Keep the token itself out of YAML.</dd>
+<dt>push</dt><dd>Optional separate push destination. Supply its own <code>repository</code>, <code>base</code> and <code>secret</code>.</dd>
+</dl>

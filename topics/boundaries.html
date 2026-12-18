@@ -1,7 +1,11 @@
-<small>Execution boundaries</small><h1>What can the run change?</h1>
+<small>Sandbox and network</small><h1>What can the run change?</h1>
 <p>Each cycle records the Git revision and a snapshot of the workflow. Agents and checks work from committed code in fresh Docker Sandboxes. Your uncommitted changes stay outside that starting point.</p>
-<h2>Network access</h2><p>The example’s network allowlist specifies <code>GET</code> and <code>HEAD</code> requests to <code>proxy.golang.org</code>, <code>sum.golang.org</code> and <code>registry.npmjs.org</code> on port 443. These entries extend the sandbox defaults. Review the allowlist against your own dependencies before using it.</p>
-<h2>Human decisions</h2><p>The project owner can accept a revision or ask for another change. Acceptance completes this example. Pushing a branch and opening a pull request are separate actions.</p>
+<h2>Network access</h2><p>List the requests your commands need under <code>environment.network.allow</code>. These entries extend the sandbox defaults. Review the allowlist against your own dependencies before using it.</p>
+<div class="file"><div>Inside environment <button data-copy>Copy rule</button></div><pre>  network:
+    allow:
+      - host: registry.npmjs.org:443
+        methods: [GET, HEAD]</pre></div>
+<p>This rule adds package reads from the npm registry. Check your lockfile for dependencies hosted elsewhere before running an install.</p>
 <h2>Before using a sensitive repository</h2><p>Inspect the sandbox image, network rules, credentials and verification command. A local runner can still use a remote model. Check which source files and logs the configured provider may receive.</p>
 <h2>Prepare a local template</h2>
 <p>A workflow’s <code>environment.template</code> selects an image for every fresh sandbox, including command verification. The supplied factory workflow selects <code>docker.io/library/loop-codex-node24-visual:2026-11-27</code>. Run <code>sbx template ls</code> to check availability. A named template must already exist locally. Omitting the field uses Docker Sandboxes’ default Codex environment, which may lack the tools your project needs.</p>

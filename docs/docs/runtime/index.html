@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime behaviour · Loop docs</title>
+<meta name="description" content="A step tells you where the work is. Its execution status tells you whether Loop can continue. Two items at the same step may need different actions.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Runtime behaviour <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/" aria-current="page">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="runtime">
+<small>22 / Runtime behaviour</small><h1>Read the state of a run</h1>
+<p>A step tells you where the work is. Its execution status tells you whether Loop can continue. Two items at the same step may need different actions.</p>
+<dl>
+<dt>Ready</dt><dd>The next step is selected. Check Activity for the start of execution.</dd>
+<dt>Running</dt><dd>An operation is in progress. Inspect live output or stop the operation if needed.</dd>
+<dt>Waiting</dt><dd>Read the latest message and available actions. A decision, clarification or explicit instruction to continue may be needed.</dd>
+<dt>Interrupted</dt><dd>An operation stopped before finishing. Inspect the latest captured commit and retry in a fresh sandbox.</dd>
+<dt>Error</dt><dd>An operation could not finish normally. Correct the cause before retrying. A command returning a nonzero exit code follows its failure route instead.</dd>
+<dt>Completed or failed</dt><dd>The workflow reached <code>complete</code> or <code>fail</code>. Use the Closed filter to find these items. Look for an accepted delivery before attempting to export or publish.</dd>
+</dl>
+<h2>Automatic work limits</h2>
+<p>The local runner bounds a subprocess to ten minutes and a continuous sequence of automatic steps to sixteen transitions. After three automatic review and fix rounds, a further request for changes needs operator input. Visual capture also pauses after three unsuccessful attempts on one revision.</p>
+<h2>Recovery and stale actions</h2>
+<p>On restart Loop removes open sandboxes and marks interrupted work for attention. It does not silently repeat agent calls. If another tab changes the work while you are deciding, refresh the item and inspect the latest revision before acting again.</p>
+<p>See <a href="../operations/">Run and recover</a> for retries and backups, or <a href="../api/">Local API</a> for state and event streams.</p>
+</section>
+<footer><a rel="prev" href="../configuration/"><span>← Previous</span>Configuration</a><a rel="next" href="../api/"><span>Next →</span>Local API</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

@@ -1,0 +1,18 @@
+<small>Human decisions</small><h1>Put a person on a decision</h1>
+<p>Use a human step where a person needs to weigh a tradeoff. Give the operator a clear question, the evidence to inspect and a route for each answer.</p>
+<h2>Ask whether to take on a request</h2>
+<p>In the supplied factory, <code>project_owner</code> is a human actor and <code>owner</code> is a role. To triage new work before planning, add this step under <code>steps</code> and change <code>start</code> to <code>triage</code>.</p>
+<div class="file"><div>Inside steps <button data-copy>Copy step</button></div><pre>  triage:
+    actor: project_owner
+    role: owner
+    instructions:
+      text: Is the request in scope and testable?
+    on:
+      proceed: proposal
+      decline: fail</pre></div>
+<p>If you also added the <a href="../authoring/">repository check</a>, keep <code>start: triage</code> and use <code>proceed: check_source</code> to run the check after the decision.</p>
+<p>Open <strong>Waiting on people</strong>, select the item and read the request. Proceed starts planning and can incur model charges. Decline ends this item as failed. If the task is unclear, leave a note and keep the decision open.</p>
+<h2>Decide what each answer means</h2>
+<p>Use a distinct outcome for a business decision such as triage. Reserve <code>approved</code> for agreeing to a reviewed proposal and <code>accepted</code> for signing off on a specific revision. Sending a message or requesting review does neither.</p>
+<p>Route a request for changes to the job that can address it. Explain what you observed and what evidence would resolve the concern. If the change affects the scope, revisit the plan. If it affects only the implementation, rerun the checks on the new commit.</p>
+<p>Keep publication separate. A person can <a href="../delivery/">take a delivery</a> without giving the factory permission to publish it.</p>

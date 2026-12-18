@@ -4,33 +4,43 @@
 <title>Queues and views · Loop docs</title>
 <meta name="description" content="Open Waiting on people to see decisions, interruptions and errors that need your attention. Opening another item leaves active runs working.">
 <script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
-<link rel="stylesheet" href="../docs.css?v=5"></head>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
 <body>
 <header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
 <div class="layout"><nav aria-label="Documentation">
 <button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Queues and views <span aria-hidden="true">+</span></button>
-<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
-<li><a href="../walkthrough/">Try a workflow</a></li>
-<li><a href="../setup/">Run locally</a></li></ul></div>
-<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
-<li><a href="../views/" aria-current="page">Queues and views</a></li>
-<li><a href="../work-items/">Work items</a></li></ul></div>
-<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/" aria-current="page">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
 <li><a href="../findings/">Findings</a></li>
 <li><a href="../visual-proof/">Visual proof</a></li>
 <li><a href="../delivery/">Accepted work</a></li>
-<li><a href="../github/">GitHub publishing</a></li></ul></div>
-<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
-<li><a href="../reference/">YAML reference</a></li>
-<li><a href="../boundaries/">Execution boundaries</a></li>
-<li><a href="../examples/">Factory examples</a></li></ul></div>
-<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
 <li><a href="../api/">Local API</a></li>
 <li><a href="../faq/">FAQ</a></li>
-<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
 </nav>
 <main><section id="views">
-<small>05 / Queues and views</small><h1>Find the work that needs you</h1>
+<small>12 / Queues and views</small><h1>Find the work that needs you</h1>
 <p class="lead">Open <strong>Waiting on people</strong> to see decisions, interruptions and errors that need your attention. Opening another item leaves active runs working.</p>
 <h2>Navigate the catalog</h2>
 <p>Press <strong>⌘ K</strong> or <strong>Ctrl K</strong> to search projects, work items and commands. Pin a project from Projects for quick access in this browser. Use the project’s work-item list to stay within that codebase.</p>
@@ -49,5 +59,5 @@
 <p>Use <strong>Save changes</strong> to update a view or <strong>Reset</strong> to discard unsaved filters. In <strong>Edit view</strong>, rename, copy or delete a view. Deleting a view leaves the work items intact. If another window changed the definition, save your draft as a new view or reload the saved version.</p>
 <p>Saved views persist across browsers and restarts on this Loop instance. They belong to the local operator. They do not assign work or send notifications.</p>
 </section>
-<footer><a rel="prev" href="../projects/"><span>← Previous</span>Projects</a><a rel="next" href="../work-items/"><span>Next →</span>Work items</a></footer>
+<footer><a rel="prev" href="../boundaries/"><span>← Previous</span>Sandbox and network</a><a rel="next" href="../work-items/"><span>Next →</span>Work items</a></footer>
 </main></div><script src="../docs.js?v=3"></script></body></html>

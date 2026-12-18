@@ -1,54 +1,59 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Architecture · Loop docs</title>
-<meta name="description" content="A workflow starts at the step named by start. A step can assign work to an actor with a role, or run a command. An outcome determines where work goes next.">
+<title>Execution model · Loop docs</title>
+<meta name="description" content="A workflow is a set of named steps connected by outcomes. Loop begins at start and keeps one current step per work item. Several items can run the same workflow without sharing a current step or a working tree.">
 <script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
-<link rel="stylesheet" href="../docs.css?v=5"></head>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
 <body>
 <header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
 <div class="layout"><nav aria-label="Documentation">
-<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Architecture <span aria-hidden="true">+</span></button>
-<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
-<li><a href="../walkthrough/">Try a workflow</a></li>
-<li><a href="../setup/">Run locally</a></li></ul></div>
-<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
-<li><a href="../views/">Queues and views</a></li>
-<li><a href="../work-items/">Work items</a></li></ul></div>
-<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Execution model <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/" aria-current="page">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
 <li><a href="../findings/">Findings</a></li>
 <li><a href="../visual-proof/">Visual proof</a></li>
 <li><a href="../delivery/">Accepted work</a></li>
-<li><a href="../github/">GitHub publishing</a></li></ul></div>
-<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/" aria-current="page">Architecture</a></li>
-<li><a href="../reference/">YAML reference</a></li>
-<li><a href="../boundaries/">Execution boundaries</a></li>
-<li><a href="../examples/">Factory examples</a></li></ul></div>
-<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
 <li><a href="../api/">Local API</a></li>
 <li><a href="../faq/">FAQ</a></li>
-<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
 </nav>
 <main><section id="architecture">
-<small>12 / Architecture</small><h1>What runs a step?</h1>
-<p>A workflow starts at the step named by <code>start</code>. A step can assign work to an actor with a role, or run a command. An outcome determines where work goes next.</p>
-<figure><figcaption>Verification and review · Select a step</figcaption>
-<div id="schematic">
-<svg viewBox="0 0 300 270" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
-<path opacity=".24" stroke-dasharray="3 5" d="M150 0V270M0 40H300M0 135H300M0 230H300"/>
-<path d="M150 62V111m-4-6 4 6 4-6M150 157V206m-4-6 4 6 4-6"/>
-<path stroke-dasharray="4 3" d="M67 135H33V46H66M67 230H15V34H66"/>
-<path d="M59 30l7 4-7 4M59 42l7 4-7 4"/>
-</svg>
-<button aria-pressed="false">implementation</button><button aria-pressed="true">verify</button><button aria-pressed="false">review_changes</button>
-</div>
-<div id="readout" aria-live="polite"></div></figure>
-<dl><dt>Environment</dt><dd>Describes the sandbox, its image and permitted network requests.</dd>
-<dt>Team</dt><dd>Defines actors and roles. In this example the project owner is human. The researcher, implementer and reviewer use Codex.</dd>
-<dt>Steps</dt><dd>Connect the work through named outcomes. A review can return to an earlier step as often as the work requires.</dd></dl>
-<h2>What a cycle remembers</h2>
-<p>The runner records the source commit, project revision, YAML, instructions, model configuration and configuration hash at the start of a cycle. Every step uses that snapshot. A follow-up starts from accepted code with a fresh workflow snapshot.</p>
-<p>In the default workflow a UI change takes an extra path through <a href="../visual-proof/">visual proof</a> and back to the reviewer. Only the operator can approve a reviewed proposal and accept the reviewed commit. Those decisions are distinct from publishing a branch or merging a pull request.</p>
+<small>04 / Execution model</small><h1>How Loop runs a workflow</h1>
+<p>A workflow is a set of named steps connected by outcomes. Loop begins at <code>start</code> and keeps one current step per work item. Several items can run the same workflow without sharing a current step or a working tree.</p>
+<h2>What happens at a step?</h2>
+<dl>
+<dt>Agent</dt><dd>Loop prepares the input commit in a sandbox and supplies the task, role instructions, step instructions and relevant history. An agent can reply, produce evidence or request one of the declared outcomes.</dd>
+<dt>Human</dt><dd>Loop waits for the operator. Read the evidence and select a decision. A chat message adds context without choosing a route.</dd>
+<dt>Command</dt><dd>Loop runs a shell command. Exit code zero selects <code>success</code>. A nonzero exit selects <code>failure</code>. A sandbox that never starts needs recovery instead.</dd>
+</dl>
+<h2>How does work move?</h2>
+<p>Loop looks up the outcome in the current step’s <code>on</code> mapping. The destination can be a new step, a step you have visited before, or a terminal result. Returning to a step creates another attempt in the same history.</p>
+<p>A route describes where work can go. The runner also checks who made the decision and whether the required evidence belongs to the revision at hand. For example, an agent cannot accept its own change by writing “approved” into a message.</p>
+<h2>What survives a handoff?</h2>
+<p>Loop keeps the Git history and event record outside the sandbox. The next step can use a captured commit and recorded artifacts. Files left uncommitted in a sandbox, installed dependencies and background processes are unreliable inputs to another step.</p>
+<p>See <a href="../cycles/">how work is versioned</a> or <a href="../default/">trace the default factory</a>.</p>
 </section>
-<footer><a rel="prev" href="../github/"><span>← Previous</span>GitHub publishing</a><a rel="next" href="../reference/"><span>Next →</span>YAML reference</a></footer>
+<footer><a rel="prev" href="../projects/"><span>← Previous</span>Your first project</a><a rel="next" href="../cycles/"><span>Next →</span>Work and revisions</a></footer>
 </main></div><script src="../docs.js?v=3"></script></body></html>

@@ -1,0 +1,17 @@
+<small>Configuration</small><h1>Where settings take effect</h1>
+<p>Choose the narrowest place that owns the setting. Moving a local catalog belongs to the runner. Changing a reviewer belongs to the workflow. A task-specific test belongs to the work item.</p>
+<h2>Runner process</h2>
+<dl>
+<dt>LOOP_DATA_DIR</dt><dd>Defaults to <code>.loop</code> relative to the launch directory. Contains the catalog, managed repositories, item history and evidence. Run one process per data directory.</dd>
+<dt>PORT</dt><dd>Defaults to <code>4310</code> on <code>127.0.0.1</code>. Set it before launching. See <a href="../operations/">Run and recover</a> for a second instance.</dd>
+<dt>NODE_ENV</dt><dd>Production mode serves the built interface. Use <code>npm run build</code> followed by <code>npm start</code>. For development use <code>npm run dev</code>.</dd>
+</dl>
+<h2>Project and workflow</h2>
+<dl>
+<dt>Source</dt><dd>Set the repository and remote in <a href="../projects/">Projects</a>. A new item resolves its input revision. A follow-up uses accepted code.</dd>
+<dt>Workflow definition</dt><dd>Select the YAML file on the runner host. Loop snapshots the file and resolved instructions for each cycle. Edit the file for future cycles. Retrying an existing step preserves its configuration.</dd>
+<dt>Verification command</dt><dd>Required when creating an item. Command steps receive <code>LOOP_VERIFY_COMMAND</code>. See <a href="../checks/">Verification</a> for how to use it.</dd>
+<dt>Publishing</dt><dd>Configure named upstreams in project settings. A delivery captures the destinations at the first push attempt. Inspect the saved destination before a retry.</dd>
+</dl>
+<h2>Credentials</h2>
+<p>Source access, model access and GitHub publishing are separate. Check SSH on the host for a private clone, configure the model credential through the sandbox and store a named <a href="../github/">publishing credential</a> on the host. Keep credential values out of the workflow and task text.</p>

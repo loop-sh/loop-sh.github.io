@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work and revisions · Loop docs</title>
+<meta name="description" content="A project connects a source repository to a workflow. A work item is one request against that project. Its URL stays the same as the code changes, the team revises the plan or you ask for follow-up work.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Work and revisions <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/" aria-current="page">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="cycles">
+<small>05 / Work and revisions</small><h1>What belongs to a work item?</h1>
+<p>A project connects a source repository to a workflow. A work item is one request against that project. Its URL stays the same as the code changes, the team revises the plan or you ask for follow-up work.</p>
+<h2>One request, several revisions</h2>
+<p>A <strong>cycle</strong> starts with a commit and a snapshot of the factory configuration. A retry or a trip around a review loop stays inside the cycle. Starting a follow-up on an accepted delivery opens another cycle with the current project configuration.</p>
+<dl>
+<dt>Event</dt><dd>A record of something that happened, such as a message, a command finishing or a decision. Use Activity to reconstruct the order.</dd>
+<dt>Artifact</dt><dd>A result you can inspect, such as a proposal revision, a verification log or a recording. Open the producing step on the workflow map to find its evidence.</dd>
+<dt>Delivery</dt><dd>An accepted commit and its supporting record. You can retrieve it even after another cycle has started.</dd>
+</dl>
+<h2>Which evidence still applies?</h2>
+<p>Suppose you approve a reviewed plan and an implementer makes two commits. The plan can stay the same, but a passing test on the first commit tells you nothing about the second. Compare the commit shown in <strong>Changes</strong> with the one in Verification. If the plan itself changes, check its revision and review again.</p>
+<p>To compare cycles, select the earlier delivery and the current revision in <a href="../review/">Changes</a>.</p>
+</section>
+<footer><a rel="prev" href="../architecture/"><span>← Previous</span>Execution model</a><a rel="next" href="../team/"><span>Next →</span>Actors and roles</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

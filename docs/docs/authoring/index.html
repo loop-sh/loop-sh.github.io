@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a workflow · Loop docs</title>
+<meta name="description" content="Start with a decision your team makes repeatedly. What evidence do you need, who can act on it and what should happen when a check fails? Turn each job into a step and each answer into a route.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Write a workflow <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/" aria-current="page">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="authoring">
+<small>07 / Write a workflow</small><h1>Build a factory for your repository</h1>
+<p>Start with a decision your team makes repeatedly. What evidence do you need, who can act on it and what should happen when a check fails? Turn each job into a step and each answer into a route.</p>
+<h2>Check the input before spending model time</h2>
+<p>Suppose your factory handles Node services. A project pointing to the wrong branch might have no <code>package.json</code>. Stop early so an agent never spends time planning a change against that input.</p>
+<ol><li>Copy the factory checkout’s <code>workflow.yaml</code> beside the original as <code>node-service.yaml</code>. Keeping the directory preserves relative instruction paths.</li>
+<li>Replace the existing top-level <code>start</code> value with <code>check_source</code>. Add the indented block below directly under the existing <code>steps:</code> key. Keep the existing steps.</li></ol>
+<div class="file"><div>Inside steps <button data-copy>Copy step</button></div><pre>  check_source:
+    run: test -f package.json
+    on:
+      success: proposal
+      failure: fail</pre></div>
+<p>The check reads the committed input. A manifest at the repository root leads to planning. A missing manifest closes the item as failed. For a monorepo, point the check at the package you actually maintain.</p>
+<h2>Check the definition locally</h2>
+<p>From the factory checkout after <code>npm ci</code>, run the parser against your copy. It prints the starting step without invoking a model. Expect <code>check_source</code>.</p>
+<div class="file"><div>Terminal <button data-copy>Copy command</button></div><pre>node --import tsx --input-type=module -e '
+import { readFileSync } from "node:fs"
+import { parseWorkflow } from "./src/domain/workflow.ts"
+console.log(parseWorkflow(readFileSync(process.argv[1], "utf8")).start)
+' node-service.yaml</pre></div>
+<p>This checks names, references and structure. Check instruction files, sandbox tools, network access and reachable outcomes separately. Walk both paths on paper, including who can stop a retry loop.</p>
+<h2>Exercise both paths</h2>
+<ol><li>Enter the file’s absolute path in <strong>Workflow definition</strong> in project settings. When adding a Git URL, use <strong>Advanced → Workflow override</strong>. Save the settings and create a new work item. Existing items retain the earlier definition.</li>
+<li>For the failure case, use a disposable repository with a committed README and no manifest. Supply a verification command such as <code>npm test</code>. Open Activity and look for the nonzero exit and failed state before planning.</li>
+<li>For the success case, use the <a href="../service/">example service</a> with the same workflow file. Expect a zero exit followed by the proposal step. This path can incur model charges.</li></ol>
+<p>Commit the workflow and any instruction files together. To roll back, restore the previous files and select the restored definition for new work.</p>
+<h2>Design the rest of the process</h2>
+<p>Choose <a href="../agents/">who handles each assignment</a>, put <a href="../decisions/">human decisions</a> where judgement matters and use <a href="../checks/">commands</a> for reproducible checks. See the <a href="../reference/">YAML reference</a> for the fields in each block.</p>
+</section>
+<footer><a rel="prev" href="../team/"><span>← Previous</span>Actors and roles</a><a rel="next" href="../agents/"><span>Next →</span>Configure agents</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

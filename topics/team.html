@@ -1,0 +1,11 @@
+<small>Actors and roles</small><h1>Who does the work?</h1>
+<p>An actor identifies a participant. A role defines the responsibilities that participant takes on for a step. Keeping them separate lets you change the model doing a job without rewriting the job description.</p>
+<dl>
+<dt>Actor</dt><dd>A person at the local console or an agent with a runtime, provider, model and reasoning effort. One actor can take several roles across steps.</dd>
+<dt>Role</dt><dd>A description and reusable instructions. Two agents can share a reviewer role and use different models.</dd>
+<dt>Assignment</dt><dd>A step pairs an actor with a role. Step instructions narrow the assignment, for example to check compatibility with an older client.</dd>
+</dl>
+<h2>Where should a rule live?</h2>
+<p>Put “cite a failing test for every regression” in the reviewer role if it applies across reviews. Put “check version 2 clients” on the one step that reviews a migration. If a passing command is mandatory, include it in the route to acceptance. Instructions alone cannot enforce a check.</p>
+<p>Human actor names describe workflow responsibilities. They do not create user accounts. Role instructions also do not grant credentials or change sandbox access.</p>
+<a class="jump" href="../agents/">Configure an agent →</a>

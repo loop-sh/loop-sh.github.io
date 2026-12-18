@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actors and roles · Loop docs</title>
+<meta name="description" content="An actor identifies a participant. A role defines the responsibilities that participant takes on for a step. Keeping them separate lets you change the model doing a job without rewriting the job description.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Actors and roles <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/" aria-current="page">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="team">
+<small>06 / Actors and roles</small><h1>Who does the work?</h1>
+<p>An actor identifies a participant. A role defines the responsibilities that participant takes on for a step. Keeping them separate lets you change the model doing a job without rewriting the job description.</p>
+<dl>
+<dt>Actor</dt><dd>A person at the local console or an agent with a runtime, provider, model and reasoning effort. One actor can take several roles across steps.</dd>
+<dt>Role</dt><dd>A description and reusable instructions. Two agents can share a reviewer role and use different models.</dd>
+<dt>Assignment</dt><dd>A step pairs an actor with a role. Step instructions narrow the assignment, for example to check compatibility with an older client.</dd>
+</dl>
+<h2>Where should a rule live?</h2>
+<p>Put “cite a failing test for every regression” in the reviewer role if it applies across reviews. Put “check version 2 clients” on the one step that reviews a migration. If a passing command is mandatory, include it in the route to acceptance. Instructions alone cannot enforce a check.</p>
+<p>Human actor names describe workflow responsibilities. They do not create user accounts. Role instructions also do not grant credentials or change sandbox access.</p>
+<a class="jump" href="../agents/">Configure an agent →</a>
+</section>
+<footer><a rel="prev" href="../cycles/"><span>← Previous</span>Work and revisions</a><a rel="next" href="../authoring/"><span>Next →</span>Write a workflow</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

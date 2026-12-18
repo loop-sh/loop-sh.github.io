@@ -1,0 +1,20 @@
+<small>Configure agents</small><h1>Assign a model to a job</h1>
+<p>Choose a runtime and provider for each agent, then set the model and reasoning effort for its assignment. Give two jobs separate actors when you want to tune them independently.</p>
+<h2>Give review its own settings</h2>
+<p>For example, keep a quick drafting agent and give the compatibility reviewer more reasoning time. Add the following entry under <code>team.actors</code>. Use a model available to your provider account.</p>
+<div class="file"><div>Inside team.actors <button data-copy>Copy actor</button></div><pre>    compatibility_agent:
+      kind: agent
+      config:
+        runtime: codex
+        provider: openai
+        model: gpt-6.1-sol
+        effort: high</pre></div>
+<p>In the <code>review_changes</code> step, change <code>actor</code> to <code>compatibility_agent</code>. Keep its existing routes. Other steps using the old actor keep their own settings. Changing a shared actor instead affects every assignment that references it.</p>
+<h2>Give the role a reusable brief</h2>
+<div class="file"><div>Inside team.roles <button data-copy>Copy role</button></div><pre>    compatibility_reviewer:
+      description: Check compatibility with released clients.
+      instructions:
+        file: roles/compatibility.md</pre></div>
+<p>Create <code>roles/compatibility.md</code> relative to the workflow file. Ask the reviewer to name the affected client, describe the old behaviour and cite a test. Set the step’s <code>role</code> to <code>compatibility_reviewer</code>. For shorter instructions, use <code>text</code> in place of <code>file</code>.</p>
+<h2>Confirm the assignment</h2>
+<p>Configure credentials outside YAML. For the Codex setup, use <code>sbx secret set openai --oauth</code>. Start a new item, open Workflow and inspect the actor, role and resolved instructions on the step before relying on its review.</p>

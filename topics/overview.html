@@ -1,11 +1,15 @@
-<small>Overview</small><h1>How Loop works</h1>
-<p class="lead">A coding agent can change a repository. Loop defines who proposes that change, what gets checked and who decides it’s ready.</p>
-<p>Imagine adding a Kanban board to an issue tracker. You could ask an agent to build it and remember to request a keyboard accessibility review afterwards. With Loop, you can put review into the workflow itself. In the guided example, the reviewer sends findings back to the researcher before implementation starts.</p>
-<p>The workflow lives in <code>workflow.yaml</code>. Commit it alongside the project so the team can review changes to the process in a diff.</p>
+<small>Overview</small><h1>What is Loop?</h1>
+<p class="lead">Loop runs a software delivery process against a Git repository. You describe the process once in YAML, then give it individual tasks. Loop keeps the code, conversations, checks and decisions for each task together.</p>
+<h2>What you define</h2>
+<p>A <strong>factory</strong> is the process you want to repeat. Its workflow says who does each job, which commands to run and where each result sends the work. For a service, you might check the repository before drafting a plan. For a library, you might require a compatibility check before a reviewer sees the diff.</p>
+<h2>What Loop does</h2>
+<p>When you create a work item, Loop records the starting commit and a copy of the workflow. It runs one step at a time for that item, prepares isolated environments and records the outcome of each attempt. Multiple items can progress independently. Open <strong>Waiting on people</strong> to find the ones that need a decision.</p>
+<p>You can inspect an accepted change locally before you decide whether to publish a branch or open a pull request. Your working tree stays separate.</p>
 <h2>Where to start</h2>
 <dl>
-<dt><a href="walkthrough/">Try the browser demo</a></dt><dd>Follow a Kanban feature through a failed check and a fix. No account or model calls required.</dd>
-<dt><a href="setup/">Run a real change</a></dt><dd>Set up the local runner and give it a small HTTP service. One operator can run several work items at once.</dd>
-<dt><a href="views/">Find work that needs you</a></dt><dd>Filter the catalog, save a view or return to an interrupted run.</dd>
-<dt><a href="review/">Decide whether to accept</a></dt><dd>Compare revisions, assess findings and inspect video evidence before handing off a commit.</dd>
+<dt><a href="setup/">Run Loop locally</a></dt><dd>Install the runner and connect a repository you already use.</dd>
+<dt><a href="architecture/">Understand the execution model</a></dt><dd>See how a step receives work, produces evidence and selects the next step.</dd>
+<dt><a href="authoring/">Build a factory</a></dt><dd>Write a repository check, choose its failure path and try it with a new item.</dd>
+<dt><a href="views/">Operate a queue</a></dt><dd>Find work across projects, inspect a change or resume an interrupted run.</dd>
+<dt><a href="walkthrough/">Try it in your browser</a></dt><dd>Follow a simulated change without installing Loop or calling a model.</dd>
 </dl>

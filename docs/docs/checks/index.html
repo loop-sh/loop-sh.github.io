@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification · Loop docs</title>
+<meta name="description" content="A command step turns an exit code into a routing decision. Put a shared rule in the workflow or use the verification command supplied with each work item.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Verification <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/" aria-current="page">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="checks">
+<small>10 / Verification</small><h1>Make a check repeatable</h1>
+<p>A command step turns an exit code into a routing decision. Put a shared rule in the workflow or use the verification command supplied with each work item.</p>
+<h2>Use a fixed check</h2>
+<p>For a repository with an npm lockfile, set the command on the verification step to <code>run: npm ci &amp;&amp; npm test</code>. Dependency installation and tests share one sandbox. If installation fails, the test command never runs.</p>
+<h2>Let the item choose the test</h2>
+<p>Loop provides the work item’s command as <code>LOOP_VERIFY_COMMAND</code>. This step runs it and routes the result. Enter a command such as <code>node --test</code> when creating the item.</p>
+<div class="file"><div>Inside steps <button data-copy>Copy step</button></div><pre>  verify:
+    run: bash -lc "$LOOP_VERIFY_COMMAND"
+    on:
+      success: review_changes
+      failure: implementation</pre></div>
+<p>The work item still requires a verification command. A fixed command runs as written. Entering a different command on the item affects only steps that read the variable. Use the same command in both places when verifying a fixed rule so the item describes the check accurately.</p>
+<h2>Choose a useful failure path</h2>
+<p>Send a regression back for a fix. Stop on a missing prerequisite that the implementer cannot change. For two independent checks, route the first success to the second step. Install what each needs in its own sandbox or use a prepared <a href="../boundaries/">template</a>.</p>
+<p>Inspect the exit status in Activity and the verification artifact for the commit being reviewed. Keep the last required check on the path into review so that a fix always returns through verification.</p>
+</section>
+<footer><a rel="prev" href="../decisions/"><span>← Previous</span>Human decisions</a><a rel="next" href="../boundaries/"><span>Next →</span>Sandbox and network</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

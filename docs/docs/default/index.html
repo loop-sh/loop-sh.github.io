@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Default factory · Loop docs</title>
+<meta name="description" content="The supplied factory separates approval of a plan from acceptance of a commit. Use the complete workflow.yaml in your checkout for real work. The seven-step download has the same routes with shorter instructions.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Default factory <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/" aria-current="page">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="default">
+<small>26 / Default factory</small><h1>From proposal to delivery</h1>
+<p>The supplied factory separates approval of a plan from acceptance of a commit. Use the complete <code>workflow.yaml</code> in your checkout for real work. The <a href="../runner.yaml" download>seven-step download</a> has the same routes with shorter instructions.</p>
+<h2>Agree on the scope</h2>
+<p>The researcher drafts a proposal. Request review to get a second opinion. Review returns to the researcher so you can discuss findings. If the proposal changes, request a fresh review before approving that version.</p>
+<h2>Follow a revision</h2>
+<figure><figcaption>Verification and review · Select a step</figcaption>
+<div id="schematic">
+<svg viewBox="0 0 300 270" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<path opacity=".24" stroke-dasharray="3 5" d="M150 0V270M0 40H300M0 135H300M0 230H300"/>
+<path d="M150 62V111m-4-6 4 6 4-6M150 157V206m-4-6 4 6 4-6"/>
+<path stroke-dasharray="4 3" d="M67 135H33V46H66M67 230H15V34H66"/>
+<path d="M59 30l7 4-7 4M59 42l7 4-7 4"/>
+</svg>
+<button aria-pressed="false">implementation</button><button aria-pressed="true">verify</button><button aria-pressed="false">review_changes</button>
+</div>
+<div id="readout" aria-live="polite"></div></figure>
+<p>A failing check returns the change to implementation. If a fix would change the approved scope, the implementer can instead raise a design problem and return to the proposal.</p>
+<h2>Check the result</h2>
+<p>For a UI change the reviewer can request a recording. Capture returns to the reviewer, who checks the behaviour against the brief. If a recording goes missing at acceptance, the owner can request it again. A request for changes sends the work back through checks. Acceptance saves a local delivery.</p>
+<h2>Inspect each route</h2>
+<p>Look up an outcome on the left to find its destination on the right. Expand a step to copy its YAML into <code>steps</code>.</p>
+<div class="routes"><!--routes-->
+<details open><summary><code>proposal</code></summary><p>Actor <code>research_agent</code> · Role <code>researcher</code></p><ul><li><code>review_requested</code><span>→</span><code>review_proposal</code></li><li><code>approved</code><span>→</span><code>implementation</code></li></ul><div class="file"><div>workflow.yaml <button data-copy>Copy step</button></div><pre>  proposal:
+    actor: research_agent
+    role: researcher
+    instructions:
+      text: Develop and refine an evidence-backed proposal with the team.
+    on:
+      review_requested: review_proposal
+      approved: implementation</pre></div></details>
+<details><summary><code>review_proposal</code></summary><p>Actor <code>review_agent</code> · Role <code>reviewer</code></p><ul><li><code>completed</code><span>→</span><code>proposal</code></li></ul><div class="file"><div>workflow.yaml <button data-copy>Copy step</button></div><pre>  review_proposal:
+    actor: review_agent
+    role: reviewer
+    instructions:
+      text: Review the proposal and discuss findings with the team.
+    on:
+      completed: proposal</pre></div></details>
+<details><summary><code>implementation</code></summary><p>Actor <code>implementation_agent</code> · Role <code>implementer</code></p><ul><li><code>review_requested</code><span>→</span><code>verify</code></li><li><code>design_problem</code><span>→</span><code>proposal</code></li></ul><div class="file"><div>workflow.yaml <button data-copy>Copy step</button></div><pre>  implementation:
+    actor: implementation_agent
+    role: implementer
+    instructions:
+      text: Implement the agreed proposal in reviewable slices, addressing feedback.
+    on:
+      review_requested: verify
+      design_problem: proposal</pre></div></details>
+<details><summary><code>verify</code></summary><p>Command <code>bash -lc "$LOOP_VERIFY_COMMAND"</code></p><ul><li><code>success</code><span>→</span><code>review_changes</code></li><li><code>failure</code><span>→</span><code>implementation</code></li></ul><div class="file"><div>workflow.yaml <button data-copy>Copy step</button></div><pre>  verify:
+    run: bash -lc "$LOOP_VERIFY_COMMAND"
+    on:
+      success: review_changes
+      failure: implementation</pre></div></details>
+<details><summary><code>review_changes</code></summary><p>Actor <code>review_agent</code> · Role <code>reviewer</code></p><ul><li><code>changes_requested</code><span>→</span><code>implementation</code></li><li><code>ready_for_human</code><span>→</span><code>acceptance</code></li><li><code>visual_proof_required</code><span>→</span><code>visual_proof</code></li></ul><div class="file"><div>workflow.yaml <button data-copy>Copy step</button></div><pre>  review_changes:
+    actor: review_agent
+    role: reviewer
+    instructions:
+      text: Review the implementation and verification evidence with the team.
+    on:
+      changes_requested: implementation
+      ready_for_human: acceptance
+      visual_proof_required: visual_proof</pre></div></details>
+<details><summary><code>visual_proof</code></summary><p>Actor <code>review_agent</code> · Role <code>visual_verifier</code></p><ul><li><code>completed</code><span>→</span><code>review_changes</code></li></ul><div class="file"><div>workflow.yaml <button data-copy>Copy step</button></div><pre>  visual_proof:
+    actor: review_agent
+    role: visual_verifier
+    instructions:
+      text: Demonstrate the changed behavior and attach the recording for review.
+    on:
+      completed: review_changes</pre></div></details>
+<details><summary><code>acceptance</code></summary><p>Actor <code>project_owner</code> · Role <code>owner</code></p><ul><li><code>changes_requested</code><span>→</span><code>implementation</code></li><li><code>visual_proof_required</code><span>→</span><code>visual_proof</code></li><li><code>accepted</code><span>→</span><code>complete</code></li></ul><div class="file"><div>workflow.yaml <button data-copy>Copy step</button></div><pre>  acceptance:
+    actor: project_owner
+    role: owner
+    on:
+      changes_requested: implementation
+      visual_proof_required: visual_proof
+      accepted: complete</pre></div></details>
+<!--endroutes--></div>
+<p>Compare this with the <a href="../walkthrough/">six-step simulator</a>, which omits video capture, or <a href="../authoring/">add a repository check</a> before proposal development.</p>
+</section>
+<footer><a rel="prev" href="../contribute/"><span>← Previous</span>Contributing</a><a rel="next" href="../service/"><span>Next →</span>HTTP service</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

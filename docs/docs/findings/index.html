@@ -4,33 +4,43 @@
 <title>Findings · Loop docs</title>
 <meta name="description" content="In Review → Worth a look, open a finding and read its original claim, impact, observed revision and supporting evidence. A file or line reference describes the code at that revision. Check the current diff before applying it to newer work.">
 <script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
-<link rel="stylesheet" href="../docs.css?v=5"></head>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
 <body>
 <header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
 <div class="layout"><nav aria-label="Documentation">
 <button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Findings <span aria-hidden="true">+</span></button>
-<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
-<li><a href="../walkthrough/">Try a workflow</a></li>
-<li><a href="../setup/">Run locally</a></li></ul></div>
-<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
-<li><a href="../views/">Queues and views</a></li>
-<li><a href="../work-items/">Work items</a></li></ul></div>
-<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
 <li><a href="../findings/" aria-current="page">Findings</a></li>
 <li><a href="../visual-proof/">Visual proof</a></li>
 <li><a href="../delivery/">Accepted work</a></li>
-<li><a href="../github/">GitHub publishing</a></li></ul></div>
-<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
-<li><a href="../reference/">YAML reference</a></li>
-<li><a href="../boundaries/">Execution boundaries</a></li>
-<li><a href="../examples/">Factory examples</a></li></ul></div>
-<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
 <li><a href="../api/">Local API</a></li>
 <li><a href="../faq/">FAQ</a></li>
-<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
 </nav>
 <main><section id="findings">
-<small>08 / Findings</small><h1>Decide what still needs fixing</h1>
+<small>15 / Findings</small><h1>Decide what still needs fixing</h1>
 <p>In <strong>Review → Worth a look</strong>, open a finding and read its original claim, impact, observed revision and supporting evidence. A file or line reference describes the code at that revision. Check the current diff before applying it to newer work.</p>
 <p><strong>Blocking</strong> findings prevent acceptance. <strong>Advisory</strong> findings remain visible for your judgment. During change review, open blockers send the work back for changes. After repeated automatic fix rounds, Loop pauses for your input.</p>
 <h2>Assess a finding</h2>

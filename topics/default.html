@@ -1,0 +1,23 @@
+<small>Default factory</small><h1>From proposal to delivery</h1>
+<p>The supplied factory separates approval of a plan from acceptance of a commit. Use the complete <code>workflow.yaml</code> in your checkout for real work. The <a href="../runner.yaml" download>seven-step download</a> has the same routes with shorter instructions.</p>
+<h2>Agree on the scope</h2>
+<p>The researcher drafts a proposal. Request review to get a second opinion. Review returns to the researcher so you can discuss findings. If the proposal changes, request a fresh review before approving that version.</p>
+<h2>Follow a revision</h2>
+<figure><figcaption>Verification and review · Select a step</figcaption>
+<div id="schematic">
+<svg viewBox="0 0 300 270" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<path opacity=".24" stroke-dasharray="3 5" d="M150 0V270M0 40H300M0 135H300M0 230H300"/>
+<path d="M150 62V111m-4-6 4 6 4-6M150 157V206m-4-6 4 6 4-6"/>
+<path stroke-dasharray="4 3" d="M67 135H33V46H66M67 230H15V34H66"/>
+<path d="M59 30l7 4-7 4M59 42l7 4-7 4"/>
+</svg>
+<button aria-pressed="false">implementation</button><button aria-pressed="true">verify</button><button aria-pressed="false">review_changes</button>
+</div>
+<div id="readout" aria-live="polite"></div></figure>
+<p>A failing check returns the change to implementation. If a fix would change the approved scope, the implementer can instead raise a design problem and return to the proposal.</p>
+<h2>Check the result</h2>
+<p>For a UI change the reviewer can request a recording. Capture returns to the reviewer, who checks the behaviour against the brief. If a recording goes missing at acceptance, the owner can request it again. A request for changes sends the work back through checks. Acceptance saves a local delivery.</p>
+<h2>Inspect each route</h2>
+<p>Look up an outcome on the left to find its destination on the right. Expand a step to copy its YAML into <code>steps</code>.</p>
+<div class="routes"><!--routes--><!--endroutes--></div>
+<p>Compare this with the <a href="../walkthrough/">six-step simulator</a>, which omits video capture, or <a href="../authoring/">add a repository check</a> before proposal development.</p>

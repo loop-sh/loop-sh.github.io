@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · Loop docs</title>
+<meta name="description" content="Choose the narrowest place that owns the setting. Moving a local catalog belongs to the runner. Changing a reviewer belongs to the workflow. A task-specific test belongs to the work item.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Configuration <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/" aria-current="page">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
+</nav>
+<main><section id="configuration">
+<small>21 / Configuration</small><h1>Where settings take effect</h1>
+<p>Choose the narrowest place that owns the setting. Moving a local catalog belongs to the runner. Changing a reviewer belongs to the workflow. A task-specific test belongs to the work item.</p>
+<h2>Runner process</h2>
+<dl>
+<dt>LOOP_DATA_DIR</dt><dd>Defaults to <code>.loop</code> relative to the launch directory. Contains the catalog, managed repositories, item history and evidence. Run one process per data directory.</dd>
+<dt>PORT</dt><dd>Defaults to <code>4310</code> on <code>127.0.0.1</code>. Set it before launching. See <a href="../operations/">Run and recover</a> for a second instance.</dd>
+<dt>NODE_ENV</dt><dd>Production mode serves the built interface. Use <code>npm run build</code> followed by <code>npm start</code>. For development use <code>npm run dev</code>.</dd>
+</dl>
+<h2>Project and workflow</h2>
+<dl>
+<dt>Source</dt><dd>Set the repository and remote in <a href="../projects/">Projects</a>. A new item resolves its input revision. A follow-up uses accepted code.</dd>
+<dt>Workflow definition</dt><dd>Select the YAML file on the runner host. Loop snapshots the file and resolved instructions for each cycle. Edit the file for future cycles. Retrying an existing step preserves its configuration.</dd>
+<dt>Verification command</dt><dd>Required when creating an item. Command steps receive <code>LOOP_VERIFY_COMMAND</code>. See <a href="../checks/">Verification</a> for how to use it.</dd>
+<dt>Publishing</dt><dd>Configure named upstreams in project settings. A delivery captures the destinations at the first push attempt. Inspect the saved destination before a retry.</dd>
+</dl>
+<h2>Credentials</h2>
+<p>Source access, model access and GitHub publishing are separate. Check SSH on the host for a private clone, configure the model credential through the sandbox and store a named <a href="../github/">publishing credential</a> on the host. Keep credential values out of the workflow and task text.</p>
+</section>
+<footer><a rel="prev" href="../reference/"><span>← Previous</span>Workflow YAML</a><a rel="next" href="../runtime/"><span>Next →</span>Runtime behaviour</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

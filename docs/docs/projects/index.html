@@ -1,36 +1,46 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · Loop docs</title>
+<title>Your first project · Loop docs</title>
 <meta name="description" content="A project connects one repository to a workflow. Each work item gets its own Git history, conversation and decisions.">
 <script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
-<link rel="stylesheet" href="../docs.css?v=5"></head>
+<link rel="stylesheet" href="../docs.css?v=6"></head>
 <body>
 <header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
 <div class="layout"><nav aria-label="Documentation">
-<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Projects <span aria-hidden="true">+</span></button>
-<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
-<li><a href="../walkthrough/">Try a workflow</a></li>
-<li><a href="../setup/">Run locally</a></li></ul></div>
-<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/" aria-current="page">Projects</a></li>
-<li><a href="../views/">Queues and views</a></li>
-<li><a href="../work-items/">Work items</a></li></ul></div>
-<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Your first project <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">What is Loop?</a></li>
+<li><a href="../setup/">Run locally</a></li>
+<li><a href="../projects/" aria-current="page">Your first project</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Core concepts</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Execution model</a></li>
+<li><a href="../cycles/">Work and revisions</a></li>
+<li><a href="../team/">Actors and roles</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Building factories</h2><ul aria-labelledby="group-2"><li><a href="../authoring/">Write a workflow</a></li>
+<li><a href="../agents/">Configure agents</a></li>
+<li><a href="../decisions/">Human decisions</a></li>
+<li><a href="../checks/">Verification</a></li>
+<li><a href="../boundaries/">Sandbox and network</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Operating Loop</h2><ul aria-labelledby="group-3"><li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li>
+<li><a href="../review/">Review changes</a></li>
 <li><a href="../findings/">Findings</a></li>
 <li><a href="../visual-proof/">Visual proof</a></li>
 <li><a href="../delivery/">Accepted work</a></li>
-<li><a href="../github/">GitHub publishing</a></li></ul></div>
-<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
-<li><a href="../reference/">YAML reference</a></li>
-<li><a href="../boundaries/">Execution boundaries</a></li>
-<li><a href="../examples/">Factory examples</a></li></ul></div>
-<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../github/">GitHub publishing</a></li>
+<li><a href="../operations/">Run and recover</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Reference</h2><ul aria-labelledby="group-4"><li><a href="../reference/">Workflow YAML</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../runtime/">Runtime behaviour</a></li>
 <li><a href="../api/">Local API</a></li>
 <li><a href="../faq/">FAQ</a></li>
-<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+<li><a href="../contribute/">Contributing</a></li></ul></div>
+<div class="topics"><h2 id="group-5">Examples</h2><ul aria-labelledby="group-5"><li><a href="../default/">Default factory</a></li>
+<li><a href="../service/">HTTP service</a></li>
+<li><a href="../walkthrough/">Kanban walkthrough</a></li>
+<li><a href="../examples/">Factory patterns</a></li></ul></div></div>
 </nav>
 <main><section id="projects">
-<small>04 / Projects</small><h1>Choose the code Loop starts from</h1>
+<small>03 / Your first project</small><h1>Choose the code Loop starts from</h1>
 <p class="lead">A project connects one repository to a workflow. Each work item gets its own Git history, conversation and decisions.</p>
 <h2>Start with a Git URL</h2>
 <p>Choose <strong>Projects → Add project</strong>. Paste the Git repository URL, check the suggested name and save. Loop prepares separate Git storage and uses its default workflow. Use <strong>Advanced</strong> to select another workflow file or override publication defaults.</p>
@@ -46,6 +56,11 @@
 <h2>Change project settings</h2>
 <p>Open the project’s <strong>Settings</strong> to change its source selector, workflow or publication destinations. If another window saved first, reload and reapply your changes. Once a project has work, use a new project for a different repository.</p>
 <p>New items and follow-ups capture the current workflow, roles, instructions and model settings. An active cycle keeps its snapshot. Publication destinations are captured separately on the first push attempt.</p>
+<h2>Start one small change</h2>
+<ol><li>Pick a change you can verify locally. Run the project’s test command on the starting revision and confirm it passes.</li>
+<li>Open <strong>Work items → New work item</strong>. In <strong>The work</strong>, describe the behaviour to change, what must stay the same and how to demonstrate the result.</li>
+<li>Enter a <strong>Verification command</strong> that works from a fresh checkout. For an npm project with a lockfile and test script, try <code>npm ci &amp;&amp; npm test</code>. Confirm the repository, workflow and model before starting. Agent turns can incur charges.</li>
+<li>Open <strong>Workflow</strong> and select the current step. Check that the input commit matches the revision you intended. In the default factory, the first result is a proposal. <a href="../work-items/">Guide the item</a> from there.</li></ol>
 </section>
-<footer><a rel="prev" href="../setup/"><span>← Previous</span>Run locally</a><a rel="next" href="../views/"><span>Next →</span>Queues and views</a></footer>
+<footer><a rel="prev" href="../setup/"><span>← Previous</span>Run locally</a><a rel="next" href="../architecture/"><span>Next →</span>Execution model</a></footer>
 </main></div><script src="../docs.js?v=3"></script></body></html>

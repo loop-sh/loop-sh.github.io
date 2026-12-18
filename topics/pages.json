@@ -1,31 +1,43 @@
 {
   "Getting started": {
-    "overview": "Overview",
-    "walkthrough": "Try a workflow",
-    "setup": "Run locally"
+    "overview": "What is Loop?",
+    "setup": "Run locally",
+    "projects": "Your first project"
   },
-  "Workspace": {
-    "projects": "Projects",
+  "Core concepts": {
+    "architecture": "Execution model",
+    "cycles": "Work and revisions",
+    "team": "Actors and roles"
+  },
+  "Building factories": {
+    "authoring": "Write a workflow",
+    "agents": "Configure agents",
+    "decisions": "Human decisions",
+    "checks": "Verification",
+    "boundaries": "Sandbox and network"
+  },
+  "Operating Loop": {
     "views": "Queues and views",
-    "work-items": "Work items"
-  },
-  "Review and delivery": {
+    "work-items": "Work items",
     "review": "Review changes",
     "findings": "Findings",
     "visual-proof": "Visual proof",
     "delivery": "Accepted work",
-    "github": "GitHub publishing"
+    "github": "GitHub publishing",
+    "operations": "Run and recover"
   },
-  "Workflows": {
-    "architecture": "Architecture",
-    "reference": "YAML reference",
-    "boundaries": "Execution boundaries",
-    "examples": "Factory examples"
-  },
-  "Resources": {
-    "operations": "Run and recover",
+  "Reference": {
+    "reference": "Workflow YAML",
+    "configuration": "Configuration",
+    "runtime": "Runtime behaviour",
     "api": "Local API",
     "faq": "FAQ",
     "contribute": "Contributing"
+  },
+  "Examples": {
+    "default": "Default factory",
+    "service": "HTTP service",
+    "walkthrough": "Kanban walkthrough",
+    "examples": "Factory patterns"
   }
 }

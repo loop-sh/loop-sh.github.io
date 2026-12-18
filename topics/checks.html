@@ -1,0 +1,15 @@
+<small>Verification</small><h1>Make a check repeatable</h1>
+<p>A command step turns an exit code into a routing decision. Put a shared rule in the workflow or use the verification command supplied with each work item.</p>
+<h2>Use a fixed check</h2>
+<p>For a repository with an npm lockfile, set the command on the verification step to <code>run: npm ci &amp;&amp; npm test</code>. Dependency installation and tests share one sandbox. If installation fails, the test command never runs.</p>
+<h2>Let the item choose the test</h2>
+<p>Loop provides the work item’s command as <code>LOOP_VERIFY_COMMAND</code>. This step runs it and routes the result. Enter a command such as <code>node --test</code> when creating the item.</p>
+<div class="file"><div>Inside steps <button data-copy>Copy step</button></div><pre>  verify:
+    run: bash -lc "$LOOP_VERIFY_COMMAND"
+    on:
+      success: review_changes
+      failure: implementation</pre></div>
+<p>The work item still requires a verification command. A fixed command runs as written. Entering a different command on the item affects only steps that read the variable. Use the same command in both places when verifying a fixed rule so the item describes the check accurately.</p>
+<h2>Choose a useful failure path</h2>
+<p>Send a regression back for a fix. Stop on a missing prerequisite that the implementer cannot change. For two independent checks, route the first success to the second step. Install what each needs in its own sandbox or use a prepared <a href="../boundaries/">template</a>.</p>
+<p>Inspect the exit status in Activity and the verification artifact for the commit being reviewed. Keep the last required check on the path into review so that a fix always returns through verification.</p>
