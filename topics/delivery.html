@@ -1,0 +1,12 @@
+<small>Accepted work</small><h1>Take the change with you</h1>
+<p>Acceptance saves the reviewed commit and its evidence. Select the delivery you want before copying commands or downloading files. Earlier deliveries remain available during a follow-up.</p>
+<h2>Clone the accepted branch</h2>
+<p>Expand <strong>Clone or download this delivery</strong>. Copy the command for that delivery into a terminal on the Loop host. Keep Loop running while cloning into a new directory. Its local Git endpoint is read-only. To push manually, replace the example GitHub destination with your own and check the branch before pushing.</p>
+<h2>Work offline</h2>
+<p>Choose <strong>Download Git bundle</strong>. In the download directory, run the following command to open the handoff branch in a separate checkout.</p>
+<div class="file"><div>Terminal <button data-copy>Copy command</button></div><pre>git clone --branch handoff loop-result.bundle reviewed-result</pre></div>
+<p>You can inspect either checkout without configuring GitHub. To publish from inside Loop, follow <a href="../github/">GitHub publishing</a>.</p>
+<h2>Ask a question or start another change</h2>
+<p>Use chat to ask why a decision was made. Discussion runs against the accepted result and preserves it. Stopping a reply leaves the delivery intact.</p>
+<p>To change the code, choose <strong>Plan follow-up</strong>. Check the latest accepted commit, explain the requested change and select <strong>Start follow-up proposal</strong>. Loop carries forward the original task, accepted code, your guidance and available PR feedback. The next cycle takes a new configuration snapshot and requires its own review, approval, checks and acceptance.</p>
+<p>A follow-up produces a separate delivery with its own publication branch. It does not update the earlier pull request automatically.</p>

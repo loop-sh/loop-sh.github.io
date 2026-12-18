@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local API · Loop docs</title>
+<meta name="description" content="Loop listens on 127.0.0.1:4310 by default. Keep the service local. Read the catalog, select an ID and use that ID for subsequent requests. Opening a different browser tab does not change the target of an API call.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Local API <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
+<li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/" aria-current="page">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="api">
+<small>17 / Local API</small><h1>Automate a local runner</h1>
+<p>Loop listens on <code>127.0.0.1:4310</code> by default. Keep the service local. Read the catalog, select an ID and use that ID for subsequent requests. Opening a different browser tab does not change the target of an API call.</p>
+<div class="file"><div>List projects <button data-copy>Copy commands</button></div><pre>base=http://127.0.0.1:4310/api
+curl -fsS "$base/projects"</pre></div>
+<h2>Catalog and views</h2>
+<dl>
+<dt><code>GET /api/overview</code> and <code>GET /api/features</code></dt><dd>Read workspace counts and capability availability. A requested feature can still be disabled. Setting <code>LOOP_FEATURES</code> cannot activate unimplemented features.</dd>
+<dt><code>GET /api/projects/events</code></dt><dd>Subscribe to catalog updates with server-sent events. Use <code>GET /api/projects/:id</code> to refresh a project.</dd>
+<dt><code>POST /api/projects</code></dt><dd>Provide <code>source.url</code> for a Git URL. For a local checkout, supply <code>name</code>, <code>repository</code> and <code>workflowFile</code>. To update settings, send the full configuration and <code>expectedRevision</code> with <code>PUT /api/projects/:id</code>.</dd>
+<dt><code>GET /api/projects/:id/work-items</code></dt><dd>List the project’s work. POST to the same URL with <code>task</code> and <code>verifyCommand</code> to start real work that can incur model charges. <a href="../setup/">Prepare an example service</a> with <code>POST /api/example</code>.</dd>
+<dt><code>/api/views</code></dt><dd>GET the collection or an individual <code>/:id</code>. POST a JSON object with a <code>definition</code> field to <code>/api/views/preview</code> to evaluate it. To save, POST a name, optional description and definition to the collection. PUT or DELETE an individual view with its <code>expectedRevision</code>. If a write conflicts, fetch the latest version before resubmitting.</dd>
+<dt><code>GET /api/secrets?name=github</code></dt><dd>Check a host secret’s availability. This endpoint returns status only.</dd>
+</dl>
+<h2>Work item operations</h2>
+<p>Prefix each path below with <code>/api/work-items/:id</code>. Replace placeholders with IDs from the latest snapshot. Send JSON bodies with <code>Content-Type: application/json</code>.</p>
+<dl>
+<dt>Inspect</dt><dd>GET <code>/state</code> for the current snapshot or <code>/events</code> for the stream. GET <code>/diff?from=base&amp;to=current</code> for changes. A delivery selector uses <code>delivery:ID</code>.</dd>
+<dt>Discuss and rename</dt><dd>POST <code>/message</code> with <code>text</code>. PATCH <code>/title</code> with <code>title</code> and <code>expectedTitle</code>. Rename conflicts require the latest displayed title.</dd>
+<dt>Decide</dt><dd>POST <code>/decision</code> with the available event, step, commit, applicable proposal ID (<code>proposalId</code>) and latest <code>expectedEventId</code>. Include a reason when requesting changes. Use POST <code>/cancel</code> or <code>/retry</code> for execution control.</dd>
+<dt>Assess</dt><dd>POST <code>/findings/:findingId/assessment</code> with <code>expectedVersion</code>, <code>expectedCommit</code>, <code>expectedCycle</code>, status, reason, basis and evidence. Use <code>resolved</code> with <code>fixed</code>, <code>dismissed</code> with <code>disproved</code> or <code>accepted_tradeoff</code>, or <code>open</code> with a null basis to reopen. See <a href="../findings/">Findings</a>.</dd>
+<dt>Download</dt><dd>GET <code>/visual-proofs/:id/content?download=1</code> with the proof ID. GET <code>/export?delivery=ID</code> for a delivery’s Git bundle.</dd>
+<dt>Publish or continue</dt><dd>POST <code>/github/push</code>, <code>/github/pull-request</code> or <code>/github/refresh</code> with <code>deliveryId</code>. The PR accepts optional title and body. For an eligible unconfirmed attempt, POST <code>/github/use-project-settings</code> with the delivery ID, <code>expectedBranch</code> and <code>expectedProjectRevision</code>. POST <code>/follow-up</code> with <code>deliveryId</code> and <code>instructions</code> to start a new proposal.</dd>
+</dl>
+<h2>Link an externally merged pull request</h2>
+<p>POST <code>/github/reconcile</code> with <code>deliveryId</code>, PR <code>number</code>, the recorded <code>expectedBranch</code> and exact accepted <code>expectedCommit</code>. Loop checks the destination, merge state and commit history before linking the PR. A title match is insufficient. A successful link preserves previous attempts and prevents another push, PR or retarget for that delivery.</p>
+</section>
+<footer><a rel="prev" href="../operations/"><span>← Previous</span>Run and recover</a><a rel="next" href="../faq/"><span>Next →</span>FAQ</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

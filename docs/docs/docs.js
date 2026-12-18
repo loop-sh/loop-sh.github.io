@@ -4,7 +4,14 @@ function appearance(){theme.textContent=root.classList.contains('paper')?'Dark m
 appearance();
 theme.onclick=()=>{root.classList.toggle('paper');appearance();try{localStorage.setItem('loop-drawing-theme',root.classList.contains('paper')?'light':'dark')}catch{}};
 const toggle=$('#toggle');
-function menu(open){toggle.setAttribute('aria-expanded',open);toggle.lastElementChild.textContent=open?'−':'+'}
+const sections=$('#sections');
+function revealTopic(){
+ const current=sections.querySelector('[aria-current]');
+ const bounds=sections.getBoundingClientRect(),link=current.getBoundingClientRect();
+ if(link.bottom>bounds.bottom || link.top<bounds.top)
+  sections.scrollTop+=link.top-bounds.top-(bounds.height-link.height)/2;
+}
+function menu(open){toggle.setAttribute('aria-expanded',open);toggle.lastElementChild.textContent=open?'−':'+';if(open)revealTopic()}
 toggle.onclick=()=>menu(toggle.getAttribute('aria-expanded')!=='true');
 document.onclick=e=>{if(!toggle.contains(e.target))menu(false)};
 document.onkeydown=e=>{
@@ -13,7 +20,7 @@ document.onkeydown=e=>{
 document.querySelector('nav').addEventListener('focusout',e=>{
  if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))menu(false)
 });
-window.addEventListener('pageshow',()=>menu(false));
+window.addEventListener('pageshow',()=>{menu(false);revealTopic()});
 const notes=[
  'The implementation agent works on a small part of the approved plan. A design problem sends it back to proposal. A request for review starts verification.',
  'The runner executes the verification command. Success sends the change to review. Failure sends it back to implementation.',

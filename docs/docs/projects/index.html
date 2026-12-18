@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Loop docs</title>
+<meta name="description" content="A project connects one repository to a workflow. Each work item gets its own Git history, conversation and decisions.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Projects <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/" aria-current="page">Projects</a></li>
+<li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="projects">
+<small>04 / Projects</small><h1>Choose the code Loop starts from</h1>
+<p class="lead">A project connects one repository to a workflow. Each work item gets its own Git history, conversation and decisions.</p>
+<h2>Start with a Git URL</h2>
+<p>Choose <strong>Projects → Add project</strong>. Paste the Git repository URL, check the suggested name and save. Loop prepares separate Git storage and uses its default workflow. Use <strong>Advanced</strong> to select another workflow file or override publication defaults.</p>
+<p>For private repositories, use an SSH address your host can read, such as <code>git@github.com:org/service.git</code>. HTTP and HTTPS source reads are anonymous. Loop also accepts absolute <code>file://</code> URLs. Leave credentials, query strings and fragments out of the URL. A GitHub publishing token does not grant source access.</p>
+<h2>Use an existing checkout</h2>
+<p>Under <strong>Advanced → Repository setup</strong>, select <strong>Existing local checkout</strong>. Enter a name, the repository directory and a readable workflow file. Absolute paths and <code>~/</code> work on the runner host.</p>
+<dl>
+<dt>With an origin remote</dt><dd>Loop fetches the remote’s default branch for each new item, even if you have a feature branch checked out. To use another source, specify the remote name or URL.</dd>
+<dt>With other remotes but no origin</dt><dd>Choose the authoritative source explicitly. For a fork, you can read from the canonical repository and <a href="../github/">push to your fork</a>.</dd>
+<dt>Without remotes</dt><dd>Loop uses the local committed HEAD. Commit the changes you want included first. Uncommitted edits stay in your checkout.</dd>
+</dl>
+<p>If the default branch moves while Loop fetches it, Loop retries up to three times. If it cannot verify the revision, check source access and the remote’s default branch before trying again. An existing item keeps its starting revision.</p>
+<h2>Change project settings</h2>
+<p>Open the project’s <strong>Settings</strong> to change its source selector, workflow or publication destinations. If another window saved first, reload and reapply your changes. Once a project has work, use a new project for a different repository.</p>
+<p>New items and follow-ups capture the current workflow, roles, instructions and model settings. An active cycle keeps its snapshot. Publication destinations are captured separately on the first push attempt.</p>
+</section>
+<footer><a rel="prev" href="../setup/"><span>← Previous</span>Run locally</a><a rel="next" href="../views/"><span>Next →</span>Queues and views</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

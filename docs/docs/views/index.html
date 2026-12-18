@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queues and views · Loop docs</title>
+<meta name="description" content="Open Waiting on people to see decisions, interruptions and errors that need your attention. Opening another item leaves active runs working.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Queues and views <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
+<li><a href="../views/" aria-current="page">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="views">
+<small>05 / Queues and views</small><h1>Find the work that needs you</h1>
+<p class="lead">Open <strong>Waiting on people</strong> to see decisions, interruptions and errors that need your attention. Opening another item leaves active runs working.</p>
+<h2>Navigate the catalog</h2>
+<p>Press <strong>⌘ K</strong> or <strong>Ctrl K</strong> to search projects, work items and commands. Pin a project from Projects for quick access in this browser. Use the project’s work-item list to stay within that codebase.</p>
+<p><strong>Factory flow</strong> counts each current item once. Select a stage to inspect its work. Different workflow configurations can have similar stage names, so check the group and its return routes before comparing counts. Stage age comes from the recorded entry into that stage. A missing age means there is no reliable entry time.</p>
+<h2>Build a review queue</h2>
+<ol>
+<li>Open <strong>All work items</strong>. It starts with open items. Remove the State filter to include completed and failed work, or choose Closed to see only those items.</li>
+<li>Choose <strong>Filter</strong>. Match a project and <strong>Needs attention</strong> using All. Use Any to include items matching either rule. For several projects, select multiple values in one Project rule.</li>
+<li>Use <strong>Display</strong> to group by project, stage or state, or turn grouping off. Sort by update time, creation time or title. Hide empty groups to save space.</li>
+<li>Select <strong>Save as view</strong>, name the queue and optionally describe it. The view updates as items change.</li>
+</ol>
+<p>Search matches literal text in titles, IDs, original tasks and project names, ignoring case. <strong>Stage</strong> matches a workflow step ID. <strong>Execution status</strong> distinguishes ready, running, waiting, interrupted, error, completed and failed. Project and Waiting lists keep their scope even with Any enabled. To save that scope, add its equivalent filters in All work items.</p>
+<h2>Choose a layout</h2>
+<dl><dt>Table</dt><dd>Scan rows and open an item for its history.</dd><dt>Board</dt><dd>Compare groups side by side. Unlike the Kanban example on Explore, dragging a card cannot advance a real workflow.</dd><dt>Split</dt><dd>Read a preview alongside the list. Choose <strong>Open work item</strong> to make decisions or publish.</dd></dl>
+<h2>Keep or discard changes</h2>
+<p>Use <strong>Save changes</strong> to update a view or <strong>Reset</strong> to discard unsaved filters. In <strong>Edit view</strong>, rename, copy or delete a view. Deleting a view leaves the work items intact. If another window changed the definition, save your draft as a new view or reload the saved version.</p>
+<p>Saved views persist across browsers and restarts on this Loop instance. They belong to the local operator. They do not assign work or send notifications.</p>
+</section>
+<footer><a rel="prev" href="../projects/"><span>← Previous</span>Projects</a><a rel="next" href="../work-items/"><span>Next →</span>Work items</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

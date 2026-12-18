@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual proof · Loop docs</title>
+<meta name="description" content="For UI changes, Loop requires a video of the candidate revision and an independent assessment of that recording. A passing test or screenshot alone cannot satisfy this check.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Visual proof <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
+<li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/" aria-current="page">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="visual-proof">
+<small>09 / Visual proof</small><h1>Watch the change before accepting it</h1>
+<p class="lead">For UI changes, Loop requires a video of the candidate revision and an independent assessment of that recording. A passing test or screenshot alone cannot satisfy this check.</p>
+<h2>Prepare the runner</h2>
+<p>Before starting work, check the project’s <a href="../boundaries/">sandbox template</a> and make sure <code>ffprobe</code> is on the Loop host’s PATH. The supplied workflow routes UI changes from <code>review_changes</code> to <code>visual_proof</code> and back for assessment.</p>
+<p>Include a concrete scenario in the task. For the board, ask the agent to change a status with the keyboard, switch to List and show that the same issue moved. Use disposable data. Inspect recordings for sensitive content before sharing them.</p>
+<h2>Read the result</h2>
+<p>Open <strong>Review → Other evidence → Visual proof</strong>. Play or download the clip and compare its commit, cycle, run, timestamp, dimensions and scenarios with the change. Open <strong>Recordings</strong> to see earlier clips.</p>
+<dl>
+<dt>Not recorded · UI impact not assessed</dt><dd>Legacy work may predate the policy. For new work, an independent reviewer must classify the change. Unknown impact cannot satisfy the check.</dd>
+<dt>Not required</dt><dd>The reviewer found no UI impact. Once UI proof is required, the requirement lasts for that cycle.</dd>
+<dt>Required proof missing · Earlier revision</dt><dd>The current commit needs its own recording. A clip from before a fix cannot demonstrate the fix.</dd>
+<dt>Recorded · Passed</dt><dd>Recorded means the file passed validation. Passed means an independent reviewer also approved that exact recording.</dd>
+<dt>Proof failed</dt><dd>Read the capture output and assessment. Fix the tooling or behavior, give the agent guidance and retry. Automatic capture pauses after three attempts on one revision.</dd>
+</dl>
+<h2>Recover a missing clip</h2>
+<p>If the file goes missing before acceptance, choose <strong>Record visual proof</strong> to capture it again. The new clip goes through review. A custom workflow needs the <code>visual_proof_required</code> route from acceptance for this action.</p>
+<p>Loop accepts WebM with VP8 or VP9 and MP4 with H.264, up to 100 MiB, 10 minutes and 4096 pixels per dimension. The capture agent writes to <code>.loop/visual-proof/</code> in its sandbox. Loop retains validated media in the local work item. Missing or altered evidence can block publication even after acceptance. Restore the original accepted media from a <a href="../operations/">backup</a>.</p>
+</section>
+<footer><a rel="prev" href="../findings/"><span>← Previous</span>Findings</a><a rel="next" href="../delivery/"><span>Next →</span>Accepted work</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

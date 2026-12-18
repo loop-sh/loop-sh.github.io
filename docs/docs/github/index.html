@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub publishing · Loop docs</title>
+<meta name="description" content="Choose where the branch goes and where the pull request opens. You can push to a fork and propose the change upstream.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · GitHub publishing <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
+<li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/" aria-current="page">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="github">
+<small>11 / GitHub publishing</small><h1>Publish an accepted delivery</h1>
+<p class="lead">Choose where the branch goes and where the pull request opens. You can push to a fork and propose the change upstream.</p>
+<h2>Configure a host credential</h2>
+<p>Built-in publishing uses macOS Keychain. On other hosts, use the <a href="../delivery/">manual Git handoff</a>. For a single repository, use a fine-grained token limited to that repository. Give it Contents and Pull requests read and write access, with read access to Checks, Commit statuses and Issues for monitoring. The account needs write access to the push target. Check organization approval and workflow-file permissions if GitHub refuses an operation.</p>
+<div class="file"><div>Factory directory <button data-copy>Copy commands</button></div><pre>npm run secret -- set github
+npm run secret -- status github</pre></div>
+<p>Enter the value in the hidden prompt. Use only its name in settings. Open <strong>Loop settings → Host secrets</strong> to check availability or refresh the list. Available confirms storage, not repository permissions. To remove an unused credential, run <code>npm run secret -- delete github</code>. Check other projects for references first.</p>
+<h2>Set the destinations</h2>
+<p>Open project <strong>Settings</strong>. Check the inferred destinations for a GitHub URL or choose <strong>Add upstream</strong>. Give each connection a name, an owner/repository, a base branch and a host secret name. For one repository, select the same upstream for both operations.</p>
+<p>For a fork, select the writable fork under <strong>Push to</strong> and the original repository under <strong>Open pull requests against</strong>. The fork must already exist in the same GitHub fork network. You can give each connection its own credential.</p>
+<h2>Push, then open the PR</h2>
+<ol><li>Select the accepted delivery and confirm the destinations. <strong>Push branch</strong> records the current project settings and pushes to a feature branch.</li>
+<li>Choose <strong>Create pull request</strong>. Review the proposed title and body, edit them if needed and confirm. Use the upstream link to review and merge on GitHub.</li></ol>
+<p>Loop checks open pull requests every 30 seconds while running. It records checks, statuses, discussion and reviews for follow-up context. The compact link shows PR state. Inspect GitHub for full discussion and branch protection. Polling stops on close or merge. A failed refresh retains the last snapshot.</p>
+<h2>Recover a failed attempt</h2>
+<p>Check the host secret and repository permissions. Retry with the recorded settings to reuse the branch or matching PR. Loop refuses to overwrite an unexpected commit. If a failed push was never confirmed, update the project and choose <strong>Use updated project settings</strong> to prepare a new attempt. Expand Previous publication attempts for the original destination. Confirmed pushes cannot be redirected.</p>
+<p>If you published manually and the PR was merged, use <a href="../api/">the reconciliation endpoint</a> to link the delivery. Loop verifies the accepted commit against the PR. The link can report additional commits that were outside your acceptance.</p>
+</section>
+<footer><a rel="prev" href="../delivery/"><span>← Previous</span>Accepted work</a><a rel="next" href="../architecture/"><span>Next →</span>Architecture</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

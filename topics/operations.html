@@ -1,0 +1,19 @@
+<small>Run and recover</small><h1>Resume work and protect your data</h1>
+<p>Keep the runner open while work executes. Closing a tab or switching items leaves the runner active. To stop the local server, press Ctrl C in its terminal.</p>
+<h2>Find the cause of a pause</h2>
+<dl>
+<dt>Waiting for a person</dt><dd>Open Waiting on people. Read the current step, latest message and decision controls. A proposal may need review, an implementation may need guidance, or a revision may be ready for acceptance.</dd>
+<dt>Interrupted or error</dt><dd>Check Activity for the last successful operation. Correct missing credentials, sandbox images or dependency access, then choose <strong>Retry in a fresh sandbox</strong>. A new project configuration will not replace the workflow frozen into this cycle.</dd>
+<dt>Repeated failures</dt><dd>Read the verification log and any unresolved findings. Give the implementer a specific observation before retrying. A workflow route to <code>fail</code> ends the run. A failed verification check can instead route back to implementation.</dd>
+<dt>Disconnected</dt><dd>Check that the server is still running on the expected port. Reopen the item and inspect its persisted timeline before repeating a decision.</dd>
+</dl>
+<p>Use <strong>Stop work</strong> to interrupt active execution. Loop keeps the last captured commit and stays at the current step. <strong>Stop response</strong> ends a reply. Stopping a post-acceptance discussion leaves the accepted delivery available.</p>
+<h2>Check the host</h2>
+<p>Run <code>npm run doctor</code> in the factory directory for the Node and Git versions and Docker Sandboxes diagnostics. Check the <a href="../boundaries/">template and network rules</a> if a sandbox fails before the first turn.</p>
+<h2>Run a separate instance</h2>
+<p>Choose both a different data directory and a different port. The following example opens a separate catalog at <code>http://127.0.0.1:4311</code>.</p>
+<div class="file"><div>Terminal <button data-copy>Copy command</button></div><pre>LOOP_DATA_DIR=.loop-next PORT=4311 npm run dev</pre></div>
+<p>To serve the built interface, run <code>npm run build</code>, then <code>npm start</code>. The build type-checks the client. The default development command is <code>npm run dev</code>.</p>
+<h2>Back up a complete instance</h2>
+<p>Stop the server and copy the entire <code>LOOP_DATA_DIR</code> directory, which defaults to <code>.loop</code>. Keep the catalog, saved views, managed source repositories, item state, Git data and media together. A Git bundle alone cannot restore conversations or recordings.</p>
+<p>Preserve external checkouts, workflow and instruction files separately. Recheck host credentials and local templates on a replacement machine. Older single-item data directories are indexed in place. Keep a backup before opening them with a newer version.</p>

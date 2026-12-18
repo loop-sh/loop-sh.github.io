@@ -74,3 +74,9 @@ footer a[rel=next]{margin-left:auto;text-align:right}
 @media(max-width:780px){#sections{padding:12px 0 16px;border-bottom:1px solid var(--edge)}#sections a{min-height:44px;font-size:13px}.topics h2{font-size:11px}#toggle{font-size:12px}}
 @media(max-width:390px){.top{gap:7px}.top,.top button{font-size:11px}.brand{font-size:20px}}
 @media(max-width:350px){.top span{display:none}.top .brand{margin-right:auto}.top{gap:10px}}
+@media(min-width:781px) and (max-height:860px){
+ .topics+.topics{margin-top:11px}
+ nav a{padding-block:4px}
+ nav{top:calc(var(--bar) + 32px)}
+ #sections{max-height:calc(100dvh - 120px)}
+}

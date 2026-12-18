@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture · Loop docs</title>
-<meta name="description" content="Trace a Kanban feature through a Loop workflow, inspect the YAML and learn where people make decisions.">
+<meta name="description" content="A workflow starts at the step named by start. A step can assign work to an actor with a role, or run a command. An outcome determines where work goes next.">
 <script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
-<link rel="stylesheet" href="../docs.css?v=4"></head>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
 <body>
 <header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
 <div class="layout"><nav aria-label="Documentation">
@@ -12,15 +12,25 @@
 <div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
 <li><a href="../walkthrough/">Try a workflow</a></li>
 <li><a href="../setup/">Run locally</a></li></ul></div>
-<div class="topics"><h2 id="group-1">Workflows</h2><ul aria-labelledby="group-1"><li><a href="../architecture/" aria-current="page">Architecture</a></li>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
+<li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/" aria-current="page">Architecture</a></li>
 <li><a href="../reference/">YAML reference</a></li>
 <li><a href="../boundaries/">Execution boundaries</a></li>
 <li><a href="../examples/">Factory examples</a></li></ul></div>
-<div class="topics"><h2 id="group-2">Resources</h2><ul aria-labelledby="group-2"><li><a href="../faq/">FAQ</a></li>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
 <li><a href="../contribute/">Contributing</a></li></ul></div></div>
 </nav>
 <main><section id="architecture">
-<small>04 / Architecture</small><h1>What runs a step?</h1>
+<small>12 / Architecture</small><h1>What runs a step?</h1>
 <p>A workflow starts at the step named by <code>start</code>. A step can assign work to an actor with a role, or run a command. An outcome determines where work goes next.</p>
 <figure><figcaption>Verification and review · Select a step</figcaption>
 <div id="schematic">
@@ -36,6 +46,9 @@
 <dl><dt>Environment</dt><dd>Describes the sandbox, its image and permitted network requests.</dd>
 <dt>Team</dt><dd>Defines actors and roles. In this example the project owner is human. The researcher, implementer and reviewer use Codex.</dd>
 <dt>Steps</dt><dd>Connect the work through named outcomes. A review can return to an earlier step as often as the work requires.</dd></dl>
+<h2>What a cycle remembers</h2>
+<p>The runner records the source commit, project revision, YAML, instructions, model configuration and configuration hash at the start of a cycle. Every step uses that snapshot. A follow-up starts from accepted code with a fresh workflow snapshot.</p>
+<p>In the default workflow a UI change takes an extra path through <a href="../visual-proof/">visual proof</a> and back to the reviewer. Only the operator can approve a reviewed proposal and accept the reviewed commit. Those decisions are distinct from publishing a branch or merging a pull request.</p>
 </section>
-<footer><a rel="prev" href="../setup/"><span>← Previous</span>Run locally</a><a rel="next" href="../reference/"><span>Next →</span>YAML reference</a></footer>
-</main></div><script src="../docs.js?v=2"></script></body></html>
+<footer><a rel="prev" href="../github/"><span>← Previous</span>GitHub publishing</a><a rel="next" href="../reference/"><span>Next →</span>YAML reference</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

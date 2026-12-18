@@ -4,6 +4,18 @@
     "walkthrough": "Try a workflow",
     "setup": "Run locally"
   },
+  "Workspace": {
+    "projects": "Projects",
+    "views": "Queues and views",
+    "work-items": "Work items"
+  },
+  "Review and delivery": {
+    "review": "Review changes",
+    "findings": "Findings",
+    "visual-proof": "Visual proof",
+    "delivery": "Accepted work",
+    "github": "GitHub publishing"
+  },
   "Workflows": {
     "architecture": "Architecture",
     "reference": "YAML reference",
@@ -11,6 +23,8 @@
     "examples": "Factory examples"
   },
   "Resources": {
+    "operations": "Run and recover",
+    "api": "Local API",
     "faq": "FAQ",
     "contribute": "Contributing"
   }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accepted work · Loop docs</title>
+<meta name="description" content="Acceptance saves the reviewed commit and its evidence. Select the delivery you want before copying commands or downloading files. Earlier deliveries remain available during a follow-up.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Accepted work <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
+<li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/" aria-current="page">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="delivery">
+<small>10 / Accepted work</small><h1>Take the change with you</h1>
+<p>Acceptance saves the reviewed commit and its evidence. Select the delivery you want before copying commands or downloading files. Earlier deliveries remain available during a follow-up.</p>
+<h2>Clone the accepted branch</h2>
+<p>Expand <strong>Clone or download this delivery</strong>. Copy the command for that delivery into a terminal on the Loop host. Keep Loop running while cloning into a new directory. Its local Git endpoint is read-only. To push manually, replace the example GitHub destination with your own and check the branch before pushing.</p>
+<h2>Work offline</h2>
+<p>Choose <strong>Download Git bundle</strong>. In the download directory, run the following command to open the handoff branch in a separate checkout.</p>
+<div class="file"><div>Terminal <button data-copy>Copy command</button></div><pre>git clone --branch handoff loop-result.bundle reviewed-result</pre></div>
+<p>You can inspect either checkout without configuring GitHub. To publish from inside Loop, follow <a href="../github/">GitHub publishing</a>.</p>
+<h2>Ask a question or start another change</h2>
+<p>Use chat to ask why a decision was made. Discussion runs against the accepted result and preserves it. Stopping a reply leaves the delivery intact.</p>
+<p>To change the code, choose <strong>Plan follow-up</strong>. Check the latest accepted commit, explain the requested change and select <strong>Start follow-up proposal</strong>. Loop carries forward the original task, accepted code, your guidance and available PR feedback. The next cycle takes a new configuration snapshot and requires its own review, approval, checks and acceptance.</p>
+<p>A follow-up produces a separate delivery with its own publication branch. It does not update the earlier pull request automatically.</p>
+</section>
+<footer><a rel="prev" href="../visual-proof/"><span>← Previous</span>Visual proof</a><a rel="next" href="../github/"><span>Next →</span>GitHub publishing</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

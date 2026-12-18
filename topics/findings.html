@@ -1,0 +1,13 @@
+<small>Findings</small><h1>Decide what still needs fixing</h1>
+<p>In <strong>Review → Worth a look</strong>, open a finding and read its original claim, impact, observed revision and supporting evidence. A file or line reference describes the code at that revision. Check the current diff before applying it to newer work.</p>
+<p><strong>Blocking</strong> findings prevent acceptance. <strong>Advisory</strong> findings remain visible for your judgment. During change review, open blockers send the work back for changes. After repeated automatic fix rounds, Loop pauses for your input.</p>
+<h2>Assess a finding</h2>
+<p>Wait until the current item is idle. Choose an action, give a reason and select <strong>Record assessment</strong>. If the finding changed while you were writing, read the latest version and confirm that you reviewed it before resubmitting.</p>
+<dl>
+<dt>Resolve</dt><dd>Independently verify the fix. For a stale List view, check a regression test that fails on the previous behavior and passes on the new revision.</dd>
+<dt>Dismiss</dt><dd>Choose Disproved if the claim is false. Choose Accepted tradeoff if the issue is real and you consciously accept it. Only the operator can accept that tradeoff.</dd>
+<dt>Reopen</dt><dd>Explain why the prior decision no longer holds. Reopening a blocker restores the acceptance restriction.</dd>
+</dl>
+<h2>Follow the history</h2>
+<p>The implementer can explain a proposed fix. The reviewer or operator must assess it. A new commit, a missing mention in a subsequent review or an implementation response cannot close a finding by itself.</p>
+<p>Expand closed findings for earlier assessments. Historical cycles and finished items are read-only. Follow-ups preserve the history without inheriting old blockers. Older items may only have an <strong>Agent review summary</strong>. An empty findings list alone says nothing about whether the code passed review.</p>

@@ -1,7 +1,16 @@
 <small>YAML reference</small><h1>Follow a transition</h1>
-<p>Find the current step below. The left column names the outcome. The right column names the step that runs next. Expand any step to copy its definition into the <code>steps</code> block.</p>
-<p>The same outcome can lead to different places. In <code>proposal</code>, <code>review_requested</code> asks a reviewer to check the plan. In <code>implementation</code>, it starts the verification command.</p>
+<p>Find the current step, then look up its outcome on the left. The right column tells you where the work goes next. Expand a step to copy its definition into <code>steps</code>.</p>
+<p>The <a href="../runner.yaml" download>runner example</a> follows the factory’s seven steps with abbreviated instructions. The <a href="../workflow.yaml" download>Explore example</a> uses six steps and skips visual proof. For a real project, start with the complete <code>workflow.yaml</code> in your factory checkout.</p>
 <div class="routes"><!--routes--><!--endroutes--></div>
-<h2>Why is approval hidden at first?</h2>
-<p>The guided demo asks for one review before it offers approval. Comments and formatting preserve this behavior. Changing the workflow switches the simulator to Custom YAML, where every declared outcome is available. The YAML lists both outcomes from the beginning. The example uses the simulator to enforce that order. To require review in a workflow definition, give approval its own step after review and remove the direct route from proposal to implementation.</p>
-<a class="jump" href="../../explore/#factoryCode">Try the transitions in the simulator →</a>
+<h2>When can I approve?</h2>
+<p>The runner checks that the latest proposal has been reviewed. Editing the plan can require another review even though <code>approved</code> remains in the YAML. At acceptance, check that verification and review cover the current commit, blocking findings are closed and any required <a href="../visual-proof/">visual proof</a> is available. The capture step returns to review.</p>
+<h2>Define a workflow</h2>
+<dl>
+<dt>version and start</dt><dd>Use <code>loop/v0</code> and name the first step. Start step names with a lowercase letter, then use lowercase letters, digits or underscores. Reserve <code>complete</code> and <code>fail</code> for terminal outcomes.</dd>
+<dt>environment</dt><dd>Use <code>docker-sandboxes</code> for <code>sandbox</code>. An optional <code>template</code> selects a local image. List permitted hosts with ports and HTTP methods under <code>network.allow</code>. Check the <a href="../boundaries/">sandbox prerequisites</a> first.</dd>
+<dt>team.roles</dt><dd>Describe the assignment in <code>description</code>. Supply instructions as inline <code>text</code> or a <code>file</code> path relative to the workflow file.</dd>
+<dt>team.actors</dt><dd>Choose <code>kind: human</code> or <code>kind: agent</code>. For an agent, set <code>config.runtime</code> to <code>codex</code>, <code>provider</code> to <code>openai</code> and <code>model</code> to an available model. Effort levels are <code>low</code>, <code>medium</code>, <code>high</code> and <code>xhigh</code>.</dd>
+<dt>steps</dt><dd>Assign an actor and role, optionally with step instructions. A command step uses <code>run</code> with <code>success</code> and <code>failure</code> routes. Each <code>on</code> entry maps an outcome to another step or a terminal result.</dd>
+<dt>integrations.github</dt><dd>Older workflows can specify a GitHub destination here. For new projects, configure <a href="../github/">publishing in project settings</a>.</dd>
+</dl>
+<a class="jump" href="../../explore/#factoryCode">Try the shorter workflow in Explore →</a>

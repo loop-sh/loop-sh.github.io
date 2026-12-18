@@ -1,0 +1,139 @@
+version: loop/v0
+start: proposal
+
+environment:
+  sandbox: docker-sandboxes
+  template: docker.io/library/loop-codex-node24-visual:2026-11-27
+  network:
+    allow:
+      - host: proxy.golang.org:443
+        methods: [GET, HEAD]
+      - host: sum.golang.org:443
+        methods: [GET, HEAD]
+      - host: registry.npmjs.org:443
+        methods: [GET, HEAD]
+
+team:
+  roles:
+    owner:
+      description: Owns intent, resolves tradeoffs, and accepts the work.
+      instructions:
+        text: |
+          Clarify the intended outcome and resolve tradeoffs.
+          Accept work when its behavior and supporting evidence are satisfactory.
+
+    researcher:
+      description: Investigates the task and develops an evidence-backed proposal.
+      instructions:
+        text: |
+          Ground recommendations in evidence and cite relevant sources.
+          Distinguish findings, assumptions, and open questions.
+          Explain alternatives and their tradeoffs.
+
+    implementer:
+      description: Implements the approved approach in reviewable slices.
+      instructions:
+        text: |
+          Follow the approved approach and existing codebase conventions.
+          Keep changes reviewable and provide verification evidence.
+          Surface blockers and material departures from the approved design.
+
+    visual_verifier:
+      description: Captures the behavior under review.
+      instructions:
+        text: Record the requested interaction on the current revision and report what the recording shows.
+
+    reviewer:
+      description: Reviews proposals and changes for actionable issues.
+      instructions:
+        text: |
+          Support findings with evidence.
+          Assess correctness and maintainability.
+          Surface uncertainty and unresolved tradeoffs.
+
+  actors:
+    project_owner:
+      kind: human
+
+    research_agent:
+      kind: agent
+      config:
+        runtime: codex
+        provider: openai
+        model: gpt-6.1-sol
+        effort: medium
+
+    implementation_agent:
+      kind: agent
+      config:
+        runtime: codex
+        provider: openai
+        model: gpt-6.1-sol
+        effort: medium
+
+    review_agent:
+      kind: agent
+      config:
+        runtime: codex
+        provider: openai
+        model: gpt-6.1-sol
+        effort: medium
+
+steps:
+  proposal:
+    actor: research_agent
+    role: researcher
+    instructions:
+      text: Develop and refine an evidence-backed proposal with the team.
+    on:
+      review_requested: review_proposal
+      approved: implementation
+
+  review_proposal:
+    actor: review_agent
+    role: reviewer
+    instructions:
+      text: Review the proposal and discuss findings with the team.
+    on:
+      completed: proposal
+
+  implementation:
+    actor: implementation_agent
+    role: implementer
+    instructions:
+      text: Implement the agreed proposal in reviewable slices, addressing feedback.
+    on:
+      review_requested: verify
+      design_problem: proposal
+
+  verify:
+    run: bash -lc "$LOOP_VERIFY_COMMAND"
+    on:
+      success: review_changes
+      failure: implementation
+
+  review_changes:
+    actor: review_agent
+    role: reviewer
+    instructions:
+      text: Review the implementation and verification evidence with the team.
+    on:
+      changes_requested: implementation
+      ready_for_human: acceptance
+      visual_proof_required: visual_proof
+
+  visual_proof:
+    actor: review_agent
+    role: visual_verifier
+    instructions:
+      text: Demonstrate the changed behavior and attach the recording for review.
+    on:
+      completed: review_changes
+
+  acceptance:
+    actor: project_owner
+    role: owner
+    on:
+      changes_requested: implementation
+      visual_proof_required: visual_proof
+      accepted: complete

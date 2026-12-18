@@ -10,9 +10,11 @@ for(const [i,[id,title]] of pages.entries()){
   const [key,name]=pages[index];
   return '<a rel="'+rel+'" href="'+url(key)+'"><span>'+label+'</span>'+name+'</a>';
  }
- const values={id,title,root,
+ const article=fs.readFileSync('topics/'+id+'.html','utf8');
+ const description=article.match(/<p[^>]*>(.*?)<\/p>/s)[1].replace(/<[^>]+>/g,'').replaceAll('"','&quot;');
+ const values={id,title,root,description,
   redirect:i?'':'<script>const topic=location.hash.slice(1);if('+JSON.stringify(pages.slice(1).map(([k])=>k))+'.includes(topic))location.replace("./"+topic+"/"+location.search)</script>',
-  content:fs.readFileSync('topics/'+id+'.html','utf8').replace('<small>', '<small>'+String(i+1).padStart(2,'0')+' / '),
+  content:article.replace('<small>', '<small>'+String(i+1).padStart(2,'0')+' / '),
   links:groups.map(([category,topics],n)=>{
    const items=Object.entries(topics).map(([key,name])=>
     '<li><a href="'+url(key)+'"'+(id===key?' aria-current="page"':'')+'>'+name+'</a></li>'

@@ -1,0 +1,14 @@
+<small>Work items</small><h1>Guide a change from proposal to review</h1>
+<p>Open a project and choose <strong>New work item</strong>. Describe one observable change in <strong>The work</strong> and supply a <strong>Verification command</strong>. Verification starts in a clean sandbox. For a Node project with a lockfile, for example, use <code>npm ci &amp;&amp; npm test</code>.</p>
+<h2>Discuss the proposal</h2>
+<p>Open <strong>Brief</strong> to check the original task and proposal revisions. Toggle chat to ask the active participant a question or steer the work. Send with <strong>⌘ Enter</strong> or <strong>Ctrl Enter</strong>. On a human step you can leave a review note. A message never approves a proposal or accepts work.</p>
+<p>Switch between conversation and activity to see agent replies, commands and recorded events. Scroll up to read older messages without losing your place, then jump to the latest message. Loop remembers unsent drafts per item in the browser.</p>
+<ol><li>Choose <strong>Request review</strong> when the proposal is ready. Read the reviewer’s findings and refine the proposal if needed.</li>
+<li>Choose <strong>Approve proposal</strong> for the reviewed revision. If the proposal changed, request another review first.</li>
+<li>Follow implementation and verification. A failed check returns the change for a fix. A design problem can send it back to proposal development. When it reaches your review, <a href="../review/">inspect the evidence</a>.</li></ol>
+<h2>Read the workflow map</h2>
+<p>Open <strong>Workflow</strong>. Use Overview, View start or Current step to orient yourself, then pan or zoom. Dashed paths lead back for another pass. A label such as ×3 counts crossings of that arrow. A step may have run more times than any one incoming route.</p>
+<p>Select a step with the pointer or keyboard to inspect its actor, role, instructions, configuration, runs, decisions and artifacts. Open an artifact to read it without advancing the run. Use <strong>Details</strong> to inspect the recorded input revision and run metadata.</p>
+<h2>Rename or return later</h2>
+<p>Edit the title and press Enter or leave the field to save. Escape cancels. Use a single line of up to 200 characters. The original task and any existing pull request keep their text. The new title becomes the default for a future pull request.</p>
+<p>Bookmark the item URL or use browser history to return. For an interrupted turn, see <a href="../operations/">Run and recover</a>.</p>

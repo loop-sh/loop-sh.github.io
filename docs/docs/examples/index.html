@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Factory examples · Loop docs</title>
-<meta name="description" content="Trace a Kanban feature through a Loop workflow, inspect the YAML and learn where people make decisions.">
+<meta name="description" content="These are design ideas for adapting the Kanban workflow. Start by deciding what evidence a reviewer needs.">
 <script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
-<link rel="stylesheet" href="../docs.css?v=4"></head>
+<link rel="stylesheet" href="../docs.css?v=5"></head>
 <body>
 <header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="../../explore/">Explore</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
 <div class="layout"><nav aria-label="Documentation">
@@ -12,20 +12,30 @@
 <div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
 <li><a href="../walkthrough/">Try a workflow</a></li>
 <li><a href="../setup/">Run locally</a></li></ul></div>
-<div class="topics"><h2 id="group-1">Workflows</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Architecture</a></li>
+<div class="topics"><h2 id="group-1">Workspace</h2><ul aria-labelledby="group-1"><li><a href="../projects/">Projects</a></li>
+<li><a href="../views/">Queues and views</a></li>
+<li><a href="../work-items/">Work items</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Review and delivery</h2><ul aria-labelledby="group-2"><li><a href="../review/">Review changes</a></li>
+<li><a href="../findings/">Findings</a></li>
+<li><a href="../visual-proof/">Visual proof</a></li>
+<li><a href="../delivery/">Accepted work</a></li>
+<li><a href="../github/">GitHub publishing</a></li></ul></div>
+<div class="topics"><h2 id="group-3">Workflows</h2><ul aria-labelledby="group-3"><li><a href="../architecture/">Architecture</a></li>
 <li><a href="../reference/">YAML reference</a></li>
 <li><a href="../boundaries/">Execution boundaries</a></li>
 <li><a href="../examples/" aria-current="page">Factory examples</a></li></ul></div>
-<div class="topics"><h2 id="group-2">Resources</h2><ul aria-labelledby="group-2"><li><a href="../faq/">FAQ</a></li>
+<div class="topics"><h2 id="group-4">Resources</h2><ul aria-labelledby="group-4"><li><a href="../operations/">Run and recover</a></li>
+<li><a href="../api/">Local API</a></li>
+<li><a href="../faq/">FAQ</a></li>
 <li><a href="../contribute/">Contributing</a></li></ul></div></div>
 </nav>
 <main><section id="examples">
-<small>07 / Factory examples</small><h1>What else could you automate?</h1>
+<small>15 / Factory examples</small><h1>What else could you automate?</h1>
 <p>These are design ideas for adapting the <a href="../walkthrough/">Kanban workflow</a>. Start by deciding what evidence a reviewer needs.</p>
 <details open><summary>Bug fix</summary><p>Reproduce the bug with a failing test. Implement the fix and run the same test. If the test still fails, return to implementation. Give the reviewer both test results.</p></details>
 <details><summary>Dependency upgrade</summary><p>Identify breaking changes, update the dependency and regenerate the lockfile. Run the integration suite. Ask the owner to review the migration and any new dependencies.</p></details>
 <details><summary>Documentation change</summary><p>Compare a guide with the current CLI. Update the examples and run them in a clean environment. Send failed commands back to the writer with their output.</p></details>
 <details><summary>Refactoring</summary><p>Record the existing behavior with tests. Make a small structural change and rerun the tests. Ask the reviewer to flag unintended changes to the public API.</p></details>
 </section>
-<footer><a rel="prev" href="../boundaries/"><span>← Previous</span>Execution boundaries</a><a rel="next" href="../faq/"><span>Next →</span>FAQ</a></footer>
-</main></div><script src="../docs.js?v=2"></script></body></html>
+<footer><a rel="prev" href="../boundaries/"><span>← Previous</span>Execution boundaries</a><a rel="next" href="../operations/"><span>Next →</span>Run and recover</a></footer>
+</main></div><script src="../docs.js?v=3"></script></body></html>

@@ -1,12 +1,16 @@
 <small>Run locally</small><h1>Start your first project</h1>
 
-<p>Loop is a local, single-operator proof of concept. Install Node.js 24+, npm, Git and <a href="https://docs.docker.com/ai/sandboxes/install/">Docker Sandboxes</a>. Configure OpenAI access before starting the runner.</p>
+<p>Loop is a local, single-operator proof of concept. Install Node.js 24+, npm, Git and <a href="https://docs.docker.com/ai/sandboxes/install/">Docker Sandboxes</a>. Use a GitHub account with access to the factory repository. If you use SSH, substitute <code>git@github.com:loop-sh/factory.git</code> for the HTTPS clone URL.</p>
 <div class="file"><div>Terminal <button data-copy>Copy commands</button></div><pre>sbx login
 sbx secret set openai --oauth
 git clone https://github.com/loop-sh/factory.git
 cd factory
 npm ci
-npm run dev</pre></div>
+npm run doctor
+sbx template ls
+ffprobe -version</pre></div>
+<p>Check for the image named in <code>workflow.yaml</code>. The supplied workflow selects the visual template even for an HTTP service. <a href="../boundaries/">Prepare the template</a> before starting work. For a service without UI changes, you can instead use a copy of the workflow with the template field omitted if the default sandbox has the required tools. Use that copy’s path below.</p>
+<div class="file"><div>Terminal <button data-copy>Copy command</button></div><pre>npm run dev</pre></div>
 <p>Open <a href="http://127.0.0.1:4310">http://127.0.0.1:4310</a>. Keep the development server running.</p>
 <h2>Try a first change</h2>
 <p>In a second terminal, open the factory repository you cloned above. Print the path to its workflow, then ask Loop to prepare its local example service. This creates a small Git repository on first use and prints its path, a task and a verification command.</p>
@@ -19,6 +23,6 @@ curl -fsS -X POST http://127.0.0.1:4310/api/example</pre></div>
 </ol>
 <div class="file"><div>Work item <button data-copy>Copy task</button></div><pre>Add GET /health returning HTTP 200 and JSON {"status":"ok"}. Follow existing conventions, preserve the existing root route, and add automated tests. Keep the change small.</pre></div>
 <div class="file"><div>Verification <button data-copy>Copy command</button></div><pre>node --test</pre></div>
-<p><strong>First result.</strong> Look for a proposal describing the route and its tests. Request review, read the findings and approve the revised plan to start implementation.</p>
+<p><strong>First result.</strong> Look for a proposal describing the route and its tests. Request review, read the findings and approve the latest reviewed plan to start implementation.</p>
 <p><strong>Before accepting.</strong> Check the diff and test output. The new test should confirm that <code>GET /health</code> returns 200 with <code>{"status":"ok"}</code>. The existing test for <code>GET /</code> should still pass. Acceptance keeps the revision local until you choose to publish it.</p>
-<p>For your own repository, start with a command that passes on the original revision. Include dependency installation if needed, for example <code>npm ci &amp;&amp; npm test</code> in a Node project with a lockfile.</p>
+<p>For <a href="../projects/">your own repository</a>, start with a command that passes on the original revision. Include dependency installation if needed, for example <code>npm ci &amp;&amp; npm test</code> in a Node project with a lockfile.</p>

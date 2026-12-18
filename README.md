@@ -10,6 +10,6 @@ Run `python3 -m http.server 8080 --directory docs --bind 127.0.0.1` and open htt
 
 ## Update the documentation
 
-Edit the topic files in `topics/` and run `node build-docs.cjs`. The script rebuilds the navigation and extracts the workflow from the simulator. Commit the generated pages and example YAML alongside the source.
+Edit the topic files in `topics/` and run `node build-docs.cjs`. The script rebuilds navigation, checks the routes in the runner example (topics/runner.yaml) and extracts the shorter simulator workflow separately. Keep the runner example in sync with the shipped workflow when its steps change. Commit the generated pages and example YAML alongside the source.
 
 The homepage lives in `docs/index.html` and the interactive walkthrough in `docs/explore/index.html`.
