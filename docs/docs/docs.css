@@ -5,7 +5,7 @@ body{margin:0;background:var(--paper);color:var(--fg);font:17px/1.62 Arial,sans-
 header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--edge)}
 .top,.layout{width:min(90%,1120px);margin:auto}
 .top,footer,.file div{display:flex;align-items:center;gap:22px}
-.top{height:var(--bar);font:13px monospace}
+.top{white-space:nowrap;height:var(--bar);font:13px monospace}
 .top span{margin-right:auto;color:var(--dim)}
 .brand{font:600 25px Arial;letter-spacing:-.07em;color:var(--fg)}
 button,a{color:var(--a);cursor:pointer}
@@ -72,4 +72,5 @@ footer a[rel=next]{margin-left:auto;text-align:right}
 #overview+footer a[rel=next]{font-size:16px}
 @media(min-width:781px){nav{padding-bottom:30px}}
 @media(max-width:780px){#sections{padding:12px 0 16px;border-bottom:1px solid var(--edge)}#sections a{min-height:44px;font-size:13px}.topics h2{font-size:11px}#toggle{font-size:12px}}
-@media(max-width:360px){.top{gap:7px}.top,.top button{font-size:11px}.brand{font-size:20px}}
+@media(max-width:390px){.top{gap:7px}.top,.top button{font-size:11px}.brand{font-size:20px}}
+@media(max-width:350px){.top span{display:none}.top .brand{margin-right:auto}.top{gap:10px}}
