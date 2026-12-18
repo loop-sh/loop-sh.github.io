@@ -1,0 +1,16 @@
+<small>Architecture</small><h1>What runs a step?</h1>
+<p>A workflow starts at the step named by <code>start</code>. A step can assign work to an actor with a role, or run a command. An outcome determines where work goes next.</p>
+<figure><figcaption>Verification and review · Select a step</figcaption>
+<div id="schematic">
+<svg viewBox="0 0 300 270" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<path opacity=".24" stroke-dasharray="3 5" d="M150 0V270M0 40H300M0 135H300M0 230H300"/>
+<path d="M150 62V111m-4-6 4 6 4-6M150 157V206m-4-6 4 6 4-6"/>
+<path stroke-dasharray="4 3" d="M67 135H33V46H66M67 230H15V34H66"/>
+<path d="M59 30l7 4-7 4M59 42l7 4-7 4"/>
+</svg>
+<button aria-pressed="false">implementation</button><button aria-pressed="true">verify</button><button aria-pressed="false">review_changes</button>
+</div>
+<div id="readout" aria-live="polite"></div></figure>
+<dl><dt>Environment</dt><dd>Describes the sandbox, its image and permitted network requests.</dd>
+<dt>Team</dt><dd>Defines actors and roles. In this example the project owner is human. The researcher, implementer and reviewer use Codex.</dd>
+<dt>Steps</dt><dd>Connect the work through named outcomes. A review can return to an earlier step as often as the work requires.</dd></dl>

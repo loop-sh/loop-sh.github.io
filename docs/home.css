@@ -1,0 +1,38 @@
+main:before{display:none}
+main{scroll-snap-type:none;--rule:color-mix(in srgb,var(--accent) 32%,transparent)}
+.hero{position:relative;height:100%;overflow:hidden}
+.hero canvas,.hero aside,.hero #intro{position:absolute}
+.features{margin:0 clamp(6vw,var(--left),12vw)}
+.entry,.closing{position:relative;border-top:1px solid var(--rule);padding:clamp(54px,6.6vw,120px) 0}
+.entry:before,.entry:after,.closing:before,.closing:after{content:'+';position:absolute;top:-10px;left:-5px;color:var(--accent);font:18px/18px monospace}
+.entry:after,.closing:after{left:auto;right:-5px}
+.entry{display:grid;grid-template-columns:1.08fr 1fr;gap:6vw;align-items:center}
+.entry:nth-child(even) .plate{grid-column:1;grid-row:1}
+.features h2{font-size:clamp(32px,3.8vw,72px);line-height:1.04;max-width:19ch;margin:0 0 20px}
+.features p{max-width:46ch;line-height:1.52;font-size:clamp(17px,1.35vw,22px)}
+.soon{display:block;width:fit-content;margin-bottom:clamp(16px,1.6vw,24px);font:11px Menlo,monospace;border:1px solid var(--rule);color:var(--muted);padding:4px 8px;border-radius:20px}
+.plate{display:block;width:100%;height:auto;max-width:560px;justify-self:center;fill:none;stroke:currentColor;stroke-width:1.15;overflow:visible}
+
+.plate text{stroke:none;fill:var(--accent);font:13px Menlo,monospace;text-anchor:middle;letter-spacing:.025em}
+.plate .guide{stroke:var(--accent);opacity:.2;stroke-width:.8}
+.plate .axis{stroke:var(--accent);opacity:.55;stroke-dasharray:6 5 1 5}
+.plate .solid{fill:var(--bg)}
+.plate .secondary{stroke:var(--muted)}
+.plate .accent{stroke:var(--accent);stroke-width:1.6}
+.plate .signal{stroke:var(--accent);stroke-width:2.8;stroke-linecap:round;stroke-dasharray:7 100;stroke-dashoffset:-16}
+@media(prefers-reduced-motion:no-preference){
+ .visible .signal{animation:flow 5.5s linear infinite}
+ .entry:first-child .signal{animation-duration:7s}
+}
+@keyframes flow{0%{stroke-dashoffset:7}90%,100%{stroke-dashoffset:-100}}
+.closing h2{max-width:24ch}
+.closing p{max-width:55ch}
+.features #colophon{padding:24px 0 38px}
+.features a{text-decoration:none;color:var(--accent)}
+@media(max-width:760px){
+ .entry{display:flex;flex-direction:column;align-items:start;gap:28px;padding:50px 0}
+ .plate{width:min(100%,390px);align-self:center}
+ .features h2{margin:0 0 16px}
+ .features{margin:0 7vw}
+ .features p{font-size:17px}
+}

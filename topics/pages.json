@@ -1,0 +1,17 @@
+{
+  "Getting started": {
+    "overview": "Overview",
+    "walkthrough": "Try a workflow",
+    "setup": "Run locally"
+  },
+  "Workflows": {
+    "architecture": "Architecture",
+    "reference": "YAML reference",
+    "boundaries": "Execution boundaries",
+    "examples": "Factory examples"
+  },
+  "Resources": {
+    "faq": "FAQ",
+    "contribute": "Contributing"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution boundaries · Loop docs</title>
+<meta name="description" content="Trace a Kanban feature through a Loop workflow, inspect the YAML and learn where people make decisions.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=3"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Execution boundaries <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workflows</h2><ul aria-labelledby="group-1"><li><a href="../architecture/">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/" aria-current="page">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Resources</h2><ul aria-labelledby="group-2"><li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="boundaries">
+<small>06 / Execution boundaries</small><h1>What can the run change?</h1>
+<p>Each cycle records the Git revision and a snapshot of the workflow. Agents and checks work from committed code in fresh Docker Sandboxes. Your uncommitted changes stay outside that starting point.</p>
+<h2>Network access</h2><p>The example’s network allowlist specifies <code>GET</code> and <code>HEAD</code> requests to <code>proxy.golang.org</code>, <code>sum.golang.org</code> and <code>registry.npmjs.org</code> on port 443. These entries extend the sandbox defaults. Review the allowlist against your own dependencies before using it.</p>
+<h2>Human decisions</h2><p>The project owner can accept a revision or ask for another change. Acceptance completes this example. Pushing a branch and opening a pull request are separate actions.</p>
+<h2>Before using a sensitive repository</h2><p>Inspect the sandbox image, network rules, credentials and verification command. A local runner can still use a remote model. Check which source files and logs the configured provider may receive.</p>
+</section>
+<footer><a rel="prev" href="../reference/"><span>← Previous</span>YAML reference</a><a rel="next" href="../examples/"><span>Next →</span>Factory examples</a></footer>
+</main></div><script src="../docs.js?v=2"></script></body></html>

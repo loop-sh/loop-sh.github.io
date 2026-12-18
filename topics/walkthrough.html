@@ -1,0 +1,16 @@
+<small>Walkthrough</small><h1>Try a workflow</h1>
+<p>Use the <a href="../../explore/#factoryCode">interactive simulator</a> to follow a feature from proposal to acceptance. It runs in your browser. The choices simulate outcomes without starting agents or executing commands.</p>
+<ol>
+<li><strong>Request proposal review.</strong> The reviewer asks how someone using a keyboard can move a card. Return the findings to the researcher.</li>
+<li><strong>Approve the revised plan.</strong> The researcher adds a status menu. Approve the revision and run the checks.</li>
+<li><strong>Choose a failed check.</strong> The list still shows an issue as in progress after the board marks it done. Loop routes the work back to implementation.</li>
+<li><strong>Run the checks again.</strong> Choose <strong>The check passes</strong>, then <strong>Send to the owner</strong> and <strong>Accept the change</strong>. The run ends at <code>complete</code>.</li>
+</ol>
+<p>Here’s the rule behind that third step. The verification command produces an outcome. Its <code>on</code> mapping names the next step for each outcome.</p>
+<div class="file"><div>workflow.yaml <button data-copy>Copy snippet</button></div>
+<pre id="snippet"><b>  verify:</b>
+    run: bash -lc "$LOOP_VERIFY_COMMAND"
+    on:
+      success: <b>review_changes</b>
+      failure: <b>implementation</b></pre></div>
+<a class="jump" href="../workflow.yaml" download>Download the example workflow.yaml ↓</a>

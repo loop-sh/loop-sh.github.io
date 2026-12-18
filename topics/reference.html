@@ -1,0 +1,7 @@
+<small>YAML reference</small><h1>Follow a transition</h1>
+<p>Find the current step below. The left column names the outcome. The right column names the step that runs next. Expand any step to copy its definition into the <code>steps</code> block.</p>
+<p>The same outcome can lead to different places. In <code>proposal</code>, <code>review_requested</code> asks a reviewer to check the plan. In <code>implementation</code>, it starts the verification command.</p>
+<div class="routes"><!--routes--><!--endroutes--></div>
+<h2>Why is approval hidden at first?</h2>
+<p>The guided demo asks for one review before it offers approval. Comments and formatting preserve this behavior. Changing the workflow switches the simulator to Custom YAML, where every declared outcome is available. The YAML lists both outcomes from the beginning. The example uses the simulator to enforce that order. To require review in a workflow definition, give approval its own step after review and remove the direct route from proposal to implementation.</p>
+<a class="jump" href="../../explore/#factoryCode">Try the transitions in the simulator →</a>

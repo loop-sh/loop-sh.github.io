@@ -1,0 +1,5 @@
+<small>Execution boundaries</small><h1>What can the run change?</h1>
+<p>Each cycle records the Git revision and a snapshot of the workflow. Agents and checks work from committed code in fresh Docker Sandboxes. Your uncommitted changes stay outside that starting point.</p>
+<h2>Network access</h2><p>The example’s network allowlist specifies <code>GET</code> and <code>HEAD</code> requests to <code>proxy.golang.org</code>, <code>sum.golang.org</code> and <code>registry.npmjs.org</code> on port 443. These entries extend the sandbox defaults. Review the allowlist against your own dependencies before using it.</p>
+<h2>Human decisions</h2><p>The project owner can accept a revision or ask for another change. Acceptance completes this example. Pushing a branch and opening a pull request are separate actions.</p>
+<h2>Before using a sensitive repository</h2><p>Inspect the sandbox image, network rules, credentials and verification command. A local runner can still use a remote model. Check which source files and logs the configured provider may receive.</p>

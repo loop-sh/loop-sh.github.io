@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Loop docs</title>
+<meta name="description" content="Trace a Kanban feature through a Loop workflow, inspect the YAML and learn where people make decisions.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="./docs.css?v=3"><script>const topic=location.hash.slice(1);if(["walkthrough","setup","architecture","reference","boundaries","examples","faq","contribute"].includes(topic))location.replace("./"+topic+"/"+location.search)</script></head>
+<body>
+<header><div class="top"><a href="./../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="./">Docs</a></span><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Overview <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="./" aria-current="page">Overview</a></li>
+<li><a href="./walkthrough/">Try a workflow</a></li>
+<li><a href="./setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workflows</h2><ul aria-labelledby="group-1"><li><a href="./architecture/">Architecture</a></li>
+<li><a href="./reference/">YAML reference</a></li>
+<li><a href="./boundaries/">Execution boundaries</a></li>
+<li><a href="./examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Resources</h2><ul aria-labelledby="group-2"><li><a href="./faq/">FAQ</a></li>
+<li><a href="./contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="overview">
+<small>01 / Overview</small><h1>How Loop works</h1>
+<p class="lead">A coding agent can change a repository. Loop defines who proposes that change, what gets checked and who decides it’s ready.</p>
+<p>Imagine adding a Kanban board to an issue tracker. You could ask an agent to build it and remember to request a keyboard accessibility review afterwards. With Loop, you can put review into the workflow itself. In the guided example, the reviewer sends findings back to the researcher before implementation starts.</p>
+<p>The workflow lives in <code>workflow.yaml</code>. Commit it alongside the project so the team can review changes to the process in a diff.</p>
+</section>
+<footer><a rel="next" href="./walkthrough/"><span>Next →</span>Try a workflow</a></footer>
+</main></div><script src="./docs.js?v=2"></script></body></html>

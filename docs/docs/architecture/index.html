@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture · Loop docs</title>
+<meta name="description" content="Trace a Kanban feature through a Loop workflow, inspect the YAML and learn where people make decisions.">
+<script>try{if(localStorage.getItem('loop-drawing-theme')==='light')document.documentElement.className='paper'}catch{}</script>
+<link rel="stylesheet" href="../docs.css?v=3"></head>
+<body>
+<header><div class="top"><a href="../../" aria-label="Loop home" class="brand">loop.sh</a><span>/ <a href="../">Docs</a></span><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="theme">Light mode</button></div></header>
+<div class="layout"><nav aria-label="Documentation">
+<button id="toggle" aria-expanded="false" aria-controls="sections">Docs · Architecture <span aria-hidden="true">+</span></button>
+<div id="sections"><div class="topics"><h2 id="group-0">Getting started</h2><ul aria-labelledby="group-0"><li><a href="../">Overview</a></li>
+<li><a href="../walkthrough/">Try a workflow</a></li>
+<li><a href="../setup/">Run locally</a></li></ul></div>
+<div class="topics"><h2 id="group-1">Workflows</h2><ul aria-labelledby="group-1"><li><a href="../architecture/" aria-current="page">Architecture</a></li>
+<li><a href="../reference/">YAML reference</a></li>
+<li><a href="../boundaries/">Execution boundaries</a></li>
+<li><a href="../examples/">Factory examples</a></li></ul></div>
+<div class="topics"><h2 id="group-2">Resources</h2><ul aria-labelledby="group-2"><li><a href="../faq/">FAQ</a></li>
+<li><a href="../contribute/">Contributing</a></li></ul></div></div>
+</nav>
+<main><section id="architecture">
+<small>04 / Architecture</small><h1>What runs a step?</h1>
+<p>A workflow starts at the step named by <code>start</code>. A step can assign work to an actor with a role, or run a command. An outcome determines where work goes next.</p>
+<figure><figcaption>Verification and review · Select a step</figcaption>
+<div id="schematic">
+<svg viewBox="0 0 300 270" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<path opacity=".24" stroke-dasharray="3 5" d="M150 0V270M0 40H300M0 135H300M0 230H300"/>
+<path d="M150 62V111m-4-6 4 6 4-6M150 157V206m-4-6 4 6 4-6"/>
+<path stroke-dasharray="4 3" d="M67 135H33V46H66M67 230H15V34H66"/>
+<path d="M59 30l7 4-7 4M59 42l7 4-7 4"/>
+</svg>
+<button aria-pressed="false">implementation</button><button aria-pressed="true">verify</button><button aria-pressed="false">review_changes</button>
+</div>
+<div id="readout" aria-live="polite"></div></figure>
+<dl><dt>Environment</dt><dd>Describes the sandbox, its image and permitted network requests.</dd>
+<dt>Team</dt><dd>Defines actors and roles. In this example the project owner is human. The researcher, implementer and reviewer use Codex.</dd>
+<dt>Steps</dt><dd>Connect the work through named outcomes. A review can return to an earlier step as often as the work requires.</dd></dl>
+</section>
+<footer><a rel="prev" href="../setup/"><span>← Previous</span>Run locally</a><a rel="next" href="../reference/"><span>Next →</span>YAML reference</a></footer>
+</main></div><script src="../docs.js?v=2"></script></body></html>

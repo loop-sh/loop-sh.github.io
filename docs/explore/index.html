@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Plan, build and review changes with coding agents. You decide what ships."><title>Explore the factory · loop.sh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0c0f;color:#f1f0eb;font-family:Menlo,Consolas,monospace;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}body{--inset:clamp(22px,3.8vw,60px)}
+h1{position:absolute;margin:0;width:1px;height:1px;overflow:hidden}
+body{overflow:auto;--accent:#8cc4fa;--muted:#a9b4be;--bg:#0a0c0f;--left:9vw}
+body.paper{background:#f4f2eb;color:#101e2b;--accent:#164e86;--muted:#435365;--bg:#f4f2eb}
+html,body{overflow:hidden}main{overflow-anchor:none;position:fixed;inset:0;overflow-y:auto;overscroll-behavior-y:contain}main:before{content:'';display:block;height:600%}canvas{pointer-events:none}section,aside,footer{position:fixed}button{background:none;color:inherit;border:0;padding:0;cursor:pointer;font:inherit}button:hover,button:focus-visible{color:var(--accent)}
+aside{right:4vw;top:4svh;display:flex;gap:8px}aside button,.arrow{width:38px;height:38px;display:grid;place-items:center;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:50%;color:var(--muted);background:var(--bg)}
+svg{width:16px;height:16px;fill:currentColor}#intro,footer,#head{left:var(--left);right:6vw}#intro,footer{bottom:5svh}
+h2,p{margin:0;font:500 clamp(25px,min(3.2vw,4.5svh),60px)/1.1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.043em;text-wrap:balance}
+p{font-size:clamp(16px,1.4vw,23px);line-height:1.38;color:var(--muted);letter-spacing:-.015em;font-weight:400;margin-top:8px;text-wrap:pretty}
+.link,#counter{font-size:12px;color:var(--accent);letter-spacing:.03em}.link{margin-top:clamp(14px,3vh,36px);padding:6px 0;border-bottom:1px solid}.link:hover{color:inherit}
+#cycle{inset:0;pointer-events:none}#cycle button{pointer-events:auto}#head{position:absolute;top:5svh}#head button{margin:0 0 12px;border:0}
+.node{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(13px,1.3vw,20px);padding:9px 5px;background:var(--bg)}
+.node span{font-size:.72em;color:var(--accent);margin-right:6px}.node[aria-pressed=true]{color:var(--accent);box-shadow:0 1px}
+footer{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}#detail{width:min(680px,100%)}#counter{margin-bottom:8px}#arrows{display:flex;flex-shrink:0;gap:8px}.arrow{font-size:20px}
+@media(max-width:620px){#intro,footer{bottom:4svh}p{font-size:16px}#head h2{font-size:23px}.node{font-size:12px}.node span{display:block;margin:0 0 3px}aside{top:3svh}footer{display:block}#arrows{position:absolute;right:0;top:0}#detail p{min-height:4.15em;margin-top:16px}#detail h2{font-size:23px}}
+@media(max-height:540px){h2,#head h2{font-size:20px}p{font-size:14px;margin-top:3px}.link{margin-top:5px}#head button{margin:0}#head h2{display:none}.node{padding:3px;font-size:12px}#detail p{min-height:0;margin-top:4px}#counter{margin-bottom:3px}footer{bottom:3svh}}
+@media(max-width:620px){#detail h2{max-width:calc(100% - 88px);font-size:clamp(18px,5.4vw,23px)}}
+footer{bottom:4svh;right:var(--left);border-top:1px solid color-mix(in srgb,var(--accent) 42%,transparent);padding-top:18px}
+footer:before,footer:after{content:'+';position:absolute;top:-9px;left:-4px;color:var(--accent);font:16px/16px monospace}footer:after{left:auto;right:-4px}
+#detail{display:grid;width:100%}article{visibility:hidden;grid-area:1/1;display:grid;grid-template-columns:1fr 1.12fr;gap:3vw}
+.caption{font:11px/1.3 Menlo,monospace;letter-spacing:.055em;color:var(--accent);margin-bottom:10px}
+#detail h2{font-size:clamp(23px,2.2vw,36px)}#detail p{font-size:clamp(15px,1.2vw,20px);line-height:1.36;min-height:0;margin-top:6px;max-width:45ch}
+.example{border-left:1px solid color-mix(in srgb,var(--accent) 28%,transparent);padding-left:3vw}
+#detail .example p{color:inherit}#arrows{margin-left:10px}
+@media(max-width:700px){footer{display:block;padding-top:12px;bottom:3svh}article{grid-template-columns:1fr;gap:12px}#arrows{position:absolute;top:10px;right:0;gap:5px}.arrow{width:33px;height:33px}.example{padding:0;border:0}.caption{font-size:10px;margin-bottom:4px}#detail h2{font-size:20px;max-width:calc(100% - 78px)}#detail p{font-size:14px;line-height:1.3;margin-top:4px}}
+@media(max-height:540px){footer{padding-top:6px;bottom:2svh}article{grid-template-columns:1fr 1fr}.caption{font-size:9px;margin-bottom:2px}#detail p{font-size:12px}#detail h2{display:none}#arrows{display:none}}
+@media(max-width:700px) and (min-height:541px){
+ article{grid-row:1/3;grid-template-rows:subgrid}
+ #detail{row-gap:12px}
+}
+footer:after{content:none}
+#arrows{position:absolute;display:flex;top:-23px;right:0;margin:0;gap:0;align-items:center}
+#arrows{gap:6px;right:-4px}
+#arrows .arrow{color:var(--accent);background:transparent;width:44px;height:44px;border:0;border-radius:50%}
+.arrow svg{width:44px;height:44px;fill:none;overflow:visible}
+.arrow circle{fill:var(--bg);stroke:color-mix(in srgb,currentColor 70%,transparent);transition:fill .16s}
+#next svg{rotate:180deg}
+.arrow:hover circle,.arrow:focus-visible circle{fill:color-mix(in srgb,currentColor 13%,var(--bg));stroke:currentColor}
+.arrow:focus-visible{outline:1px dashed var(--accent)}
+@media(max-width:700px){#detail h2{max-width:none}footer{padding-top:18px}}
+@media(max-height:540px){#arrows{display:none}footer:after{content:'+'}}
+#machinery{position:relative;background:var(--bg);min-height:100%;padding:5svh var(--left) 8svh;--rule:color-mix(in srgb,var(--accent) 32%,transparent);border-top:1px solid var(--rule)}
+#machinery:before{content:'';position:absolute;inset:0 var(--left);border-inline:1px solid var(--rule);opacity:.45;pointer-events:none}
+#machinery .link{margin:0;border:0}
+#machinery h2{margin:4svh 0 12px;font-size:clamp(34px,4.7vw,80px)}
+#machinery header{padding-bottom:5svh}
+
+.tools,.tools>div,.lane h4,.ticket,.ticket .meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools{border-block:1px solid var(--rule);padding:10px 0;font-size:12px}
+.tools button{padding:9px 12px;color:var(--muted)}
+.tools button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -1px}
+.tools svg{width:14px;height:14px;vertical-align:-2px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:1.5}
+#tracker.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:320px}
+.lane{padding:14px clamp(8px,1.3vw,26px) 20px}
+.lane+.lane{border-left:1px dashed var(--rule)}
+.lane.over{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.lane h4{font:12px Menlo,monospace;margin:5px 0 18px}
+.lane h4 span,.ticket .meta,#activity{color:var(--accent);font:11px/1.5 Menlo,monospace}
+.lane h4 i{width:10px;height:10px;display:inline-block;border:1px solid var(--accent);border-radius:50%;margin-right:8px}
+.lane:nth-child(2) i{background:linear-gradient(to right,var(--accent) 50%,transparent 50%)}
+.lane:nth-child(3) i{background:var(--accent)}
+.ticket{padding:14px 12px;border-bottom:1px solid var(--rule);font:500 16px/1.25 'Helvetica Neue',Arial,sans-serif}
+.board .ticket{display:grid;border:1px solid var(--rule);margin:8px 0;gap:10px;cursor:grab;background:color-mix(in srgb,var(--accent) 3%,var(--bg))}
+.ticket:hover,.ticket:focus-within{border-color:var(--accent)}
+.ticket select{border:0;background:transparent;color:var(--muted);font:12px Menlo,monospace;justify-self:start;cursor:pointer;padding:5px 0;max-width:100%}
+.ticket select option{background:var(--bg);color:var(--accent)}
+.ticket .meta{min-width:86px}.ticket strong{font-weight:500;flex:1}
+#activity{display:block;padding:12px 0;border-top:1px solid var(--rule);min-height:55px}
+#machinery header{padding-bottom:3vh}
+@media(max-width:700px){
+ #tracker.board{display:block}.lane+.lane{border:0;border-top:1px dashed var(--rule)}
+ .lane{padding:10px 0}.lane h4{margin:6px 0 12px}.ticket,.board .ticket{display:grid;grid-template-columns:1fr auto;gap:3px;padding:8px}
+ .ticket strong{grid-row:2;grid-column:1/-1;font-size:15px}.ticket select{min-height:32px}
+ .tools button{padding:8px}.tools svg{margin-right:5px}
+}
+@media(max-width:700px){#machinery .phase{grid-template-columns:1fr;gap:18px}.sheet{padding:0;border:none}.phase h3{font-size:23px}#machinery .caption{margin-bottom:8px}}
+/* The sample product uses a separate, quieter palette. */
+.product{--surface:#191d24;--card:#242a33;--edge:#373e49;--fg:#f1f3f6;--sub:#adb5c2;--focus:#bdb5ff;--rule:var(--edge);--accent:var(--focus);--muted:var(--sub);--bg:var(--surface);background:var(--surface);color:var(--fg);font:14px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;border:1px solid var(--edge);border-radius:11px;overflow:hidden;box-shadow:0 12px 38px #0001}
+.paper .product{--surface:#f7f8fb;--card:white;--edge:#dce0e7;--fg:#212735;--sub:#596375;--focus:#5948ae}
+#sample{position:absolute;pointer-events:auto;display:flex;flex-direction:column;container-type:inline-size}
+.product .bar,.product .bar>div{display:flex;align-items:center;gap:6px}
+.product .bar{justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--edge);font-size:13px;font-weight:600;background:var(--card)}
+.product .bar b:before,.tools:before{content:'◩';color:var(--focus);margin-right:7px}
+.product button{border-radius:5px;padding:5px 8px;color:var(--sub);font:500 12px/1.3 sans-serif}
+.product button[aria-pressed=true],.product button:hover{background:color-mix(in srgb,var(--focus) 15%,transparent);color:var(--focus);box-shadow:none}
+#screen{position:relative;flex:1;margin:8px;min-height:0}
+.card b{white-space:normal;line-height:1.2}
+#note{padding:10px 12px;color:var(--focus);border-top:1px solid var(--edge);font-size:12px;line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#note button{color:inherit;text-decoration:underline;white-space:nowrap}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#workbench{margin:0 0 42px}
+#workbench .tools{padding:10px 14px;justify-content:flex-start;background:var(--card);border-top:none}
+#workbench .tools:before{content:'◩  Issues';font-size:14px;font-weight:600}
+#resetDemo{margin-left:auto}
+#workbench .board .ticket{border-radius:7px;background:var(--card)}
+#workbench .ticket strong{font:500 15px/1.35 sans-serif}
+#workbench .meta,#workbench #activity{color:var(--sub);font:12px/1.5 sans-serif}
+#activity{padding:14px;min-height:44px}
+#workbench .lane+.lane{border-color:var(--edge)}
+#workbench select{font-family:inherit}
+#workbench .lane h4{font-family:inherit;font-weight:600}
+@media(min-width:761px){#cycle .node{font-size:clamp(11px,1vw,17px)}}
+@media(max-width:760px){
+ #head{top:3svh}#head h2{display:none}#cycle .node{font-size:11px;padding:4px}#cycle .node span{display:none}
+ #sample .bar{padding:5px 9px;font-size:12px}#sample button{padding:4px 6px;font-size:11px}
+ #screen{margin:4px}#note{padding:6px 8px;font-size:11px}.mini{padding:0 4px;gap:3px}
+ .mini.card small{display:none}.mini select{font-size:10px;padding:0}
+ #detail p:not(.example p){display:none}
+ #detail article{gap:7px}#detail .example .caption{display:none}
+ #detail .example p{margin:0}#detail .caption{margin-bottom:3px}
+ #workbench .tools{padding:8px;gap:2px}#workbench .tools button{padding:7px 5px}
+}
+@media(max-height:650px){#sample .bar{padding:4px 8px}#note{padding:5px;font-size:11px}.mini.card small{display:none}}
+#screen{overflow:clip}
+#detail article{display:block}
+#detail article p{display:block;max-width:76ch}
+#sample{container-type:size}
+#screen{margin:0;overflow:auto;scrollbar-width:thin}
+#sample .bar b:before{content:'◇'}
+#views{color:var(--sub);font:11px Menlo,monospace}
+.artifact{padding:clamp(12px,5cqw,26px);font-size:clamp(13px,3.55cqw,17px);line-height:1.45}
+.artifact h3{margin:7px 0;font-size:1.42em;line-height:1.16;letter-spacing:-.03em}
+.file,.patch,.artifact small,.test b,.slip small{font:clamp(11px,2.85cqw,14px)/1.55 Menlo,monospace;color:var(--focus)}
+.lede,blockquote{color:var(--sub);margin:8px 0 1.3em}
+blockquote{border-left:2px solid var(--focus);padding-left:12px;font-style:italic}
+.artifact ul,.artifact ol{padding:0 0 0 1.35em;margin:8px 0}
+.artifact li{margin:.5em 0}
+.artifact li::marker{color:var(--focus)}
+.tree{text-align:center;margin-bottom:1.3em}
+.tree b{display:inline-block;width:42%;padding:8px 0;border:1px solid var(--edge);background:var(--card);border-radius:5px}
+.tree svg{width:100%;height:28px;display:block;stroke:var(--focus);fill:none}
+.tree>div{display:flex;justify-content:space-around}
+.patch{white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.025em}
+.patch span{display:block;padding:3px 4px}
+#sample .plus{color:#8fdbb5;background:#44bc8720}
+#sample .minus{color:#ffa799;background:#e8747620}
+.paper #sample .plus{color:#216643}.paper #sample .minus{color:#9c3938}
+.row,.test{display:flex;align-items:center;gap:12px;padding:1em 0;border-bottom:1px solid var(--edge)}
+.row{justify-content:space-between;font-size:.92em}.row small{white-space:nowrap}
+.test b{padding:3px 6px;border-radius:4px}
+.draftBoard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:14px 9px;font-size:clamp(11px,3cqw,14px)}
+.slip{margin-top:8px;border:1px solid var(--edge);border-radius:6px;padding:10px 6px;background:var(--card);overflow-wrap:anywhere}
+.slip small{display:block;margin-bottom:5px;font-size:.8em}
+@container (height < 360px){
+ .artifact{padding:11px 14px;font-size:13px;line-height:1.32}
+ .artifact li{margin:.3em 0}.artifact h3{font-size:16px;margin:4px 0}
+ .lede,blockquote{margin:4px 0 9px}
+ .tree{margin-bottom:5px}.tree b{padding:4px}.tree svg{height:14px}
+ .row,.test{padding:.62em 0}
+ .patch{margin:4px 0;font-size:11px}.patch span{padding:1px}
+ .slip{padding:6px 4px}.draftBoard{padding:9px}
+}
+@container (height < 265px){
+ .artifact{padding:6px 10px;font-size:12px}
+ .artifact .lede,.slip small{display:none}.artifact li{margin:2px 0}
+ .artifact ul,.artifact ol{margin:3px 0}.patch{line-height:1.25}
+ .row,.test{padding:4px 0}.tree svg{height:10px}
+ #sample .bar{padding:4px 8px}#note{padding:4px 8px}
+}
+@media(max-width:760px){#detail article p{display:block;font-size:13px;margin:4px 0}#detail h2{font-size:19px}}
+#head #shortcut{pointer-events:auto;display:inline-block;margin:0 0 0 2vw;border:none;text-decoration:none}
+#prev:disabled{opacity:.35;cursor:default}
+#simulator:focus{outline:none}
+#what:focus{outline:none}
+#what:focus-visible{outline:1px dashed var(--accent);outline-offset:3px}
+#snippet{font-variant-ligatures:none}
+@media(max-width:760px){
+ #head{top:3svh}
+ #head #shortcut{font-size:11px;margin-left:12px}
+ #head button{font-size:11px;margin:0}
+}
+@media(max-width:760px) and (min-height:600px){
+ #head h2{display:block;font-size:19px;margin-top:8px}
+}
+@media(max-width:370px){#head #shortcut{font-size:10px;margin-left:6px;letter-spacing:0}#head button{font-size:10px}}
+</style><link rel="stylesheet" href="../page.css?v=7">
+<canvas aria-hidden="true"></canvas>
+<h1 aria-label="loop.sh"><svg viewBox="0 0 170 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.8">
+<path d="M3 0V24Q3 33 12 33H14"/>
+<g id="pair"><circle cx="30" cy="22" r="11"/><circle cx="60" cy="22" r="11"/></g>
+<path id="joined" d="M45 22 38.0667 14.49A11 11 0 1 0 38.0667 29.51L51.9333 14.49A11 11 0 1 1 51.9333 29.51Z"/>
+<path d="M79 46V22a11 11 0 1 1 11 11A11 11 0 0 1 79 22"/>
+<path id="period" d="M111 29.5V36" stroke-width="6.5"/>
+<path stroke-width="5.4" d="M138 17C137 8.6 120 8.9 120 16.7C120 24.7 138.5 19 138.5 27.1C138.5 35 120.5 35.6 119 27"/>
+<path d="M147 0V36M147 21a10 10 0 0 1 20 0V36"/>
+</svg></h1>
+<main>
+<section hidden id="intro"><h2>The open-source software factory.</h2><p>Plan, build and review changes with coding agents. You decide what ships.</p><div class="heroActions"><a class="repoLink" href="https://github.com/loop-sh/factory">View on GitHub<svg aria-hidden="true" viewBox="0 0 44 44" stroke="currentColor"><circle cx="22" cy="22" r="18"/><path d="M22 0v7m0 30v7M0 22h7m30 0h7" opacity=".55"/><path d="M14 22H30m-6-6 6 6-6 6" stroke-width="1.6" transform="rotate(-45 22 22)"/></svg></a><button class="link" id="explore">Explore the factory<svg aria-hidden="true" viewBox="0 0 44 44" stroke="currentColor"><circle cx="22" cy="22" r="18"/><path d="M22 0v7m0 30v7M0 22h7m30 0h7" opacity=".55"/><path d="M14 22H30m-6-6 6 6-6 6" stroke-width="1.6" transform="rotate(90 22 22)"/></svg></button></div></section>
+<section id="cycle" inert><div id="head"><button id="back" class="link">← loop.sh</button><a class="link" href="#simulator" id="shortcut">Jump to simulator ↓</a><h2>Add a Kanban view</h2></div>
+<div class="product" id="sample" aria-label="Kanban feature artifacts">
+<div class="bar"><b>Issues</b><div id="views"></div></div>
+<div id="screen"></div><div id="note" aria-live="polite"></div></div>
+<footer><div id="detail"  aria-live="polite"></div><div id="arrows"><button class="arrow" id="prev" aria-label="Previous stage"><svg aria-hidden="true" viewBox="0 0 44 44" stroke="currentColor"><circle cx="22" cy="22" r="18"/><path d="M22 0v7m0 30v7M0 22h7m30 0h7" opacity=".55"/><path d="M30 22H14m6-6-6 6 6 6" stroke-width="1.5"/></svg></button><button class="arrow" id="next" aria-label="Next stage"><svg aria-hidden="true" viewBox="0 0 44 44" stroke="currentColor"><circle cx="22" cy="22" r="18"/><path d="M22 0v7m0 30v7M0 22h7m30 0h7" opacity=".55"/><path d="M30 22H14m6-6-6 6 6 6" stroke-width="1.5"/></svg></button></div></footer></section>
+<section id="machinery" aria-labelledby="machTitle">
+<header><button class="link" id="returnCycle">↑ Example workflow</button>
+<h2 id="machTitle">From list to Kanban</h2>
+<p>Try the feature you just followed. Move an issue on the board, then switch to List to check that its status changed there too.</p></header>
+<div id="workbench" class="product"><div class="tools"><div role="group" aria-label="Issue view">
+<button id="listView" title="Before · List"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h2m2 0h10M1 8h2m2 0h10M1 13h2m2 0h10"/></svg>List</button>
+<button id="boardView" title="After · Board"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14M8 1v9M14 1v12" stroke-width="3"/></svg>Board</button></div>
+<button id="resetDemo">Reset ↺</button></div>
+<div id="tracker"></div><output id="activity" aria-live="polite"></output></div>
+<div id="factoryCode" class="chapter">
+<div class="caption">FACTORY AS CODE</div>
+<h2>What happens when a check fails?</h2>
+<p>Replay the same Kanban change from the proposal. Choose <strong>The check fails</strong> during verification and watch <code>workflow.yaml</code> send the work back for a fix.</p>
+<div id="runway"><span id="stopPoint" aria-hidden="true"></span><div id="simulator" tabindex="-1">
+<div class="mobileOnly runBar"><button id="undo">← Back</button><button id="again">Restart ↺</button><button id="expandMap">Full map ↗</button></div>
+<div id="advanced"><div id="lenses" role="group" aria-label="Workflow views">
+<button>Environment</button><button>Team</button><button>Workflow</button><button>Governance</button></div>
+<div class="bench">
+<div class="source"><div class="rail"><button id="locate" title="Locate the current step in workflow.yaml">workflow.yaml ⌖</button><button id="restoreYaml">Restore original ↺</button></div>
+<textarea id="source" aria-label="Edit workflow YAML" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="16000" wrap="soft">version: loop/v0
+start: proposal
+
+environment:
+  sandbox: docker-sandboxes
+  template: docker.io/library/loop-codex-node24:24.22.3
+  network:
+    allow:
+      - host: proxy.golang.org:443
+        methods: [GET, HEAD]
+      - host: sum.golang.org:443
+        methods: [GET, HEAD]
+      - host: registry.npmjs.org:443
+        methods: [GET, HEAD]
+
+team:
+  roles:
+    owner:
+      description: Owns intent, resolves tradeoffs, and accepts the work.
+      instructions:
+        text: |
+          Clarify the intended outcome and resolve tradeoffs.
+          Accept work when its behavior and supporting evidence are satisfactory.
+
+    researcher:
+      description: Investigates the task and develops an evidence-backed proposal.
+      instructions:
+        text: |
+          Ground recommendations in evidence and cite relevant sources.
+          Distinguish findings, assumptions, and open questions.
+          Explain alternatives and their tradeoffs.
+
+    implementer:
+      description: Implements the approved approach in reviewable slices.
+      instructions:
+        text: |
+          Follow the approved approach and existing codebase conventions.
+          Keep changes reviewable and provide verification evidence.
+          Surface blockers and material departures from the approved design.
+
+    reviewer:
+      description: Reviews proposals and changes for actionable issues.
+      instructions:
+        text: |
+          Support findings with evidence.
+          Assess correctness and maintainability.
+          Surface uncertainty and unresolved tradeoffs.
+
+  actors:
+    project_owner:
+      kind: human
+
+    research_agent:
+      kind: agent
+      config:
+        runtime: codex
+        provider: openai
+        model: gpt-6.1-sol
+        effort: medium
+
+    implementation_agent:
+      kind: agent
+      config:
+        runtime: codex
+        provider: openai
+        model: gpt-6.1-sol
+        effort: medium
+
+    review_agent:
+      kind: agent
+      config:
+        runtime: codex
+        provider: openai
+        model: gpt-6.1-sol
+        effort: medium
+
+steps:
+  proposal:
+    actor: research_agent
+    role: researcher
+    instructions:
+      text: Develop and refine an evidence-backed proposal with the team.
+    on:
+      review_requested: review_proposal
+      approved: implementation
+
+  review_proposal:
+    actor: review_agent
+    role: reviewer
+    instructions:
+      text: Review the proposal and discuss findings with the team.
+    on:
+      completed: proposal
+
+  implementation:
+    actor: implementation_agent
+    role: implementer
+    instructions:
+      text: Implement the agreed proposal in reviewable slices, addressing feedback.
+    on:
+      review_requested: verify
+      design_problem: proposal
+
+  verify:
+    run: bash -lc "$LOOP_VERIFY_COMMAND"
+    on:
+      success: review_changes
+      failure: implementation
+
+  review_changes:
+    actor: review_agent
+    role: reviewer
+    instructions:
+      text: Review the implementation and verification evidence with the team.
+    on:
+      changes_requested: implementation
+      ready_for_human: acceptance
+
+  acceptance:
+    actor: project_owner
+    role: owner
+    on:
+      changes_requested: implementation
+      accepted: complete
+</textarea>
+<div id="parseStatus" role="status"></div></div>
+<div class="sim"><div class="rail"><span id="diagramTitle"></span><div id="runControls"><button id="goBack">← Back</button><button id="resetStory">Restart ↺</button></div></div>
+<div id="map"></div><div id="trace" role="status"></div></div>
+</div>
+</div><div class="decision">
+<div aria-live="polite"><div class="caption" id="who"></div><h3 id="what" tabindex="-1" aria-describedby="why"></h3><p id="why"></p></div>
+<div class="branches"><div class="caption">Choose what happens next</div>
+<div class="mobileOnly" id="fork"></div><div id="choices"></div></div>
+</div>
+<div class="mobileOnly excerpt"><div class="runBar"><span>workflow.yaml</span><button id="openYaml">Edit ↗</button></div><pre id="snippet"></pre></div>
+<div class="mobileOnly runBar leave"><span id="scrollHint">Scroll to leave</span><button id="skipRun">Continue ↓</button></div>
+</div></div><p class="fine">The guided example asks for review before approval. Change the workflow to try its YAML routes directly. Edits restart the simulation in this tab. No agents or commands run.</p>
+</div>
+<div class="chapter" id="principles">
+<div class="caption">ENGINEERING PRINCIPLES</div><h2>What stays under your control</h2>
+<div class="rule"><span>01</span><h3>The starting point</h3><p>Each cycle records the Git revision and a snapshot of the workflow. A later YAML edit leaves work in progress unchanged.</p></div>
+<div class="rule"><span>02</span><h3>The workspace</h3><p>Agents and checks run in fresh Docker Sandboxes. Loop starts from committed code and leaves your working tree alone.</p></div>
+<div class="rule"><span>03</span><h3>The evidence</h3><p>Inspect the proposal, review findings, verification output and diff together. Follow the event history back to the decisions behind a change.</p></div>
+<div class="rule"><span>04</span><h3>The release</h3><p>You approve the proposal and accept the reviewed revision. Pushing a branch and opening a pull request are separate decisions.</p></div>
+</div>
+<div class="chapter" id="start">
+<div class="caption">GET STARTED</div><h2>Run Loop locally.</h2>
+<p>Start with one repository, a small change and the command you use to verify it.</p>
+<a class="repoLink" href="https://github.com/loop-sh/factory">View on GitHub<svg aria-hidden="true" viewBox="0 0 44 44" stroke="currentColor"><circle cx="22" cy="22" r="18"/><path d="M22 0v7m0 30v7M0 22h7m30 0h7" opacity=".55"/><path d="M14 22H30m-6-6 6 6-6 6" stroke-width="1.6" transform="rotate(-45 22 22)"/></svg></a>
+<details id="setup"><summary>Local setup</summary>
+<p>Loop is a local, single-operator proof of concept. Install Node.js 24+, npm, Git and <a href="https://docs.docker.com/ai/sandboxes/install/">Docker Sandboxes</a>. Configure OpenAI access before starting the runner.</p>
+<pre>sbx login
+sbx secret set openai --oauth
+git clone https://github.com/loop-sh/factory.git
+cd factory
+npm ci
+npm run dev</pre>
+<p>Open <code>http://127.0.0.1:4310</code>, create a project from a Git repository and add a work item with its verification command.</p>
+</details></div>
+<div id="colophon"><strong>loop.sh</strong><a href="../docs/">Docs</a><a href="https://github.com/loop-sh/factory">GitHub ↗</a><button id="toTop">Back to top ↑</button></div>
+</section></main><aside><a class="docLink" href="../docs/">Docs</a><button id="theme"></button></aside>
+<script>
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false}),links=[...document.querySelectorAll('a')];
+const pi=Math.PI,A=Math.atan2(4,-3),half=480+360*A,L=2*half;let ink='#0a0c0f',white='#e1e6e9',blue='#80b9ed';
+let W,H,S,X,Y,D,mobile,mode,t=0,last=0,frame;
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+// Arc length along the two common internal tangents and the long circular arcs.
+function sample(d){
+ d=(d+240)%L;
+ const sign=d<half?1:-1;d%=half;
+ if(d<480)return [sign*(-192+.8*d),-144+.6*d,-.6,.8*sign];
+ const b=A-(d-480)/180;
+ return [sign*(300+180*Math.cos(b)),180*Math.sin(b),Math.cos(b),sign*Math.sin(b)]
+}
+const N=8192,curve=Array.from({length:N},(_,i)=>sample(i*L/N));
+let ligature=true,light=false;
+try{light=localStorage.getItem('loop-drawing-theme')==='light'}catch{}
+function appearance(){
+ document.body.classList.toggle('paper',light);
+ document.body.classList.toggle('ligature',ligature);
+ ink=light?'#f4f2eb':'#0a0c0f';white=light?'#101e2b':'#e1e6e9';blue=light?'#164e86':'#80b9ed';
+ const label=light?'Switch to dark mode':'Switch to light mode';
+ $('#theme').title=label+' (I)';$('#theme').setAttribute('aria-label',label);
+ $('#theme').innerHTML=light?'<svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11"/></svg>':'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.6"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg>';
+
+}
+$('#theme').onclick=()=>{
+ light=!light;appearance();render();
+ try{localStorage.setItem('loop-drawing-theme',light?'light':'dark')}catch{}
+};
+const glyphs=[...document.querySelectorAll('h1 path,h1 circle')];
+const strokes=glyphs.map(g=>{
+ const path=new Path2D(g.getAttribute('d')||'');
+ if(g.tagName==='circle'){path.arc(+g.getAttribute('cx'),22,11,0,2*pi);path.closePath()}
+ return {path,isDot:g.id==='period',len:g.getTotalLength(),pair:g.parentNode.id==='pair',joined:g.id==='joined'}
+});
+const sheet=document.createElement('canvas'),pen=sheet.getContext('2d');
+let logoX,logoY,unit;
+function positionLogo(){
+ unit=portrait ? 2.12*S : Math.min(328*S,(Y-270*S)*2.65)/170;
+ logoX=portrait?W*.085:X-520*S;
+ logoY=portrait?Math.max(14,(Y+S*(300*Math.sin(tilt)-220)-46*unit)*.47):Y-278*S-46*unit;
+ sheet.width=Math.ceil(180*unit*D);sheet.height=Math.ceil(56*unit*D)
+}
+function wordmark(clock){
+ const elapsed=clock;
+ const reveal=ease(elapsed/.92),detail=ease((elapsed-.48)/1.2);
+ const joined=portrait;
+ ctx.setTransform(D,0,0,D,0,0);
+ if(joined){
+   ctx.translate(X,Y);ctx.rotate(tilt);ctx.translate(88*S,-345*S);
+ }else ctx.translate(logoX,logoY);
+ ctx.scale(unit,unit);
+ const guide=(color,a,w=.8,d=[])=>{
+   ctx.strokeStyle=color;ctx.lineWidth=w/unit;ctx.globalAlpha=a*(1-ease(joined?(progress-.25)/.53:progress*2));ctx.setLineDash(d.map(v=>v/unit))
+ };
+ guide(white,.16*reveal);
+ for(const y of [0,8,36,46])line(joined?-310:-logoX/unit,y,joined?400:(W-logoX)/unit,y,reveal);
+ const bottom=joined?125/2.12:(Y-220*S-logoY)/unit;
+ for(const x of [30,60,90,147,167])line(x,joined?-200:-logoY/unit,x,bottom,reveal);
+ guide(blue,.35*detail,.8,[7,4,1,4]);line(joined?-120:-logoX/unit,22,199,22,detail);
+ guide(blue,.45*detail);
+ for(const x of [30,60,90]){
+   mark(x,22,3);circle(x,22,1.3,detail);
+   line(x-10,32,x+10,12,detail)
+ }
+ for(const x of [0,170]){mark(x,36,3);mark(x,8,3)}
+ if(ligature){guide(blue,.32*detail,.8,[3,3]);for(const x of [30,60])circle(x,22,11,detail)}
+ const px=D*unit;
+ pen.setTransform(px,0,0,px,5*px,5*px);pen.clearRect(-5,-5,181,57);
+ const weight=Math.min(1.22/unit,1.65);
+ for(const [kind,w,color,opacity] of [['source-over',5.8+weight,white,.84],['destination-out',5.8-weight,white,1],['source-over',.75/unit,blue,.48]]){
+   pen.globalCompositeOperation=kind;pen.strokeStyle=color;pen.globalAlpha=opacity;pen.lineWidth=w;
+   strokes.forEach(({path,len,pair,joined,isDot},i)=>{
+     if(pair&&ligature||joined&&!ligature)return;
+     const f=ease((elapsed-.78-i*.15)/1.65);
+     if(!f)return;
+     if(color===blue){if(f<1)return;pen.setLineDash([4/unit,3/unit])}
+     else pen.setLineDash(f===1?[]:[len*f,len+2]);
+     if(isDot){
+       if(kind==='source-over'&&color===white){pen.fillStyle=blue;pen.fillRect(108,30,6,6*f)}
+     }else pen.stroke(path)
+   })
+ }
+ if(joined){
+   ctx.globalAlpha=1-ease((progress-.25)/.53);
+   ctx.drawImage(sheet,-5,-5,sheet.width/px,sheet.height/px);
+   return
+ }
+ ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1-ease(progress*2);
+ ctx.drawImage(sheet,Math.round(D*logoX-5*px),Math.round(D*logoY-5*px))
+}
+let portrait=false,tilt=0;
+function resize(){
+ W=innerWidth;H=innerHeight;mobile=W<640;D=Math.min(2,devicePixelRatio);
+ canvas.width=W*D;canvas.height=H*D;
+ X=W/2;Y=H/2;
+ S=Math.min(W*.82/1040,(H-124)/540,H/720);portrait=W/H<.81;
+ tilt=portrait?-Math.min(69,Math.max(47,93-58*W/H))*pi/180:0;
+ if(portrait){
+   const height=440+600*Math.abs(Math.sin(tilt));
+   const width=440+600*Math.cos(tilt);
+   S=Math.min((H-145)/height,H*.818/height,W*1.14/width);
+ }
+ layout()
+}
+const steps=[
+ ['Specify','Define the feature'],['Plan','Map the change'],['Build','Build the board'],
+ ['Verify','Check both views'],['Review','Inspect the evidence'],['Learn','Capture the next request']
+];
+const principles=[
+ 'Define the behavior and the conditions for accepting it.',
+ 'Identify the affected code and decide how to test the change.',
+ 'Inspect the proposed code change, then preview the board.',
+ 'Run the checks and compare the results with the specification.',
+ 'Inspect the change and its test results before merging.',
+ 'Turn a team request into the next issue in the tracker.'
+];
+const panels=steps.map(([name,title],i)=>{
+ const panel=document.createElement('article');
+ panel.innerHTML='<div><div class="caption">0'+(i+1)+' / 06 · '+name.toUpperCase()+'</div><h2>'+title+'</h2><p>'+principles[i]+'</p></div>';
+ $('#detail').append(panel);return panel
+});
+let active=-1,progress=0,position=0;
+const quarter=90*pi;
+const stops=steps.map((_,i)=>L+(i>=3?half:0)-half/2+(i%3-1)*quarter);
+const stride=1;
+const scroller=$('main');
+const scrollUnit=()=>Math.max(1,scroller.clientHeight);
+function choose(i){
+ if(i===steps.length){scroller.scrollTo({top:6*scrollUnit(),behavior:reduced.matches?'instant':'smooth'});return}
+ const target=Math.max(0,i);
+ scroller.scrollTo({top:(stride*target)*scrollUnit(),behavior:reduced.matches?'auto':'smooth'})
+}
+const nodes=steps.map(([name],i)=>{
+ const b=document.createElement('button');b.className='node';b.innerHTML='<span>0'+(i+1)+'</span>'+name;
+ b.onclick=()=>choose(i);$('#cycle').append(b);return b
+});
+function selectStage(i){
+ if(active===i)return;
+ active=i;
+ $('#prev').disabled=i===0;
+ updateSample();
+ nodes.forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
+ panels.forEach((p,j)=>{p.style.visibility=j===active?'visible':'hidden';p.setAttribute('aria-hidden',String(j!==active))});
+}
+let lastOffset=0;
+function layout(){
+ const offset=1+scroller.scrollTop/scrollUnit(),raw=clamp(offset);
+ if(H===scroller.clientHeight)lastOffset=offset;
+ position=Math.min(steps.length-1,Math.max(0,(offset-1)/stride));
+ progress=reduced.matches?Number(raw>.42):ease(raw);
+ const mix=(a,b)=>a+(b-a)*progress;
+ const top=portrait?Math.max(76,H*.11):H*.045;
+ const room=H-$('#intro').offsetHeight-H*.05-top-18;
+ const ang=portrait?-Math.min(69,Math.max(47,93-58*W/H))*pi/180:0;
+ const height=portrait?440-600*Math.sin(ang):615;
+ const scale=Math.min(W*(portrait?1.12:.82)/(440+600*Math.cos(ang)),room/height);
+ const startY=top+room/2+(portrait?0:68*scale);
+ const small=H<=540;
+ const stacked=W<=760&&H>540;
+ const upper=stacked?Math.max(55,H*.03+(H>=600?76:40)):small?44:Math.max(100,H*.05+86);
+ const lower=H-$('footer').offsetHeight-H*.04-(small?8:18);
+ const gap=stacked?12:28,usable=lower-upper;
+ const boxH=stacked?Math.min(354,Math.max(215,usable*.55)):Math.min(460,usable-16);
+
+ selectStage(Math.round(position));
+ const boxW=stacked?W*.88:W*.46;
+ const diagramEnd=stacked?lower-boxH-gap:lower;
+ const diagram=Math.min(W*(stacked?.76:.397)/1040,Math.max(.115,(diagramEnd-upper-(stacked?66:small?48:114))/456));
+ const sampleBox=$('#sample');
+ Object.assign(sampleBox.style,{width:boxW+'px',height:boxH+'px',left:(stacked?W*.06:W*.49)+'px',top:(stacked?lower-boxH:(upper+lower-boxH)/2)+'px'});
+ X=mix(W/2,stacked?W/2:W*.25);
+ S=mix(scale,diagram);Y=mix(startY,(upper+diagramEnd)/2);tilt=ang*(1-progress);
+ positionLogo();
+ if(portrait)logoY=Math.min(logoY,H*.04);
+ document.body.style.setProperty('--left',Math.max(19,logoX)+'px');
+ const show=reduced.matches?progress:ease((raw-.35)/.48);
+ $('#intro').style.opacity=1-ease(raw/.38);$('#intro').style.transform='translateY('+(-45*progress)+'px)';
+ const exit=clamp(offset-6);
+ $('aside').style.translate='0 '+(-Math.max(0,offset-7)*H)+'px';
+ $('#cycle').style.opacity=show;
+ sampleBox.style.opacity=reduced.matches?progress:ease((raw-.55)/.4);
+ canvas.style.translate='0 '+(-exit*H)+'px';
+ $('#cycle').style.translate=exit?'0 '+(-exit*H)+'px':'none';
+ $('#next').setAttribute('aria-label',active===5?'Try the Kanban board':'Next stage');
+ $('#intro').inert=raw>.42;$('#cycle').inert=raw<=.42||exit>.55;
+ nodes.forEach((b,i)=>{
+   const side=i<3?-1:1,dy=1-i%3;
+   b.style.left=X+side*300*S+'px';b.style.top=Y+dy*(228*S+(stacked?16:small?13:32))+'px';
+   b.style.opacity=reduced.matches?progress:ease((raw-.42-i*.06)/.25)
+ });render()
+}
+function annotate(){
+ const a=ease((progress-.32)/.68);
+ // Follow the same arcs and tangents as the drawing, resting briefly at each station.
+ const start=Math.floor(position),end=Math.min(start+1,stops.length-1);
+ const fraction=reduced.matches?active-start:ease((position-start-.16)/.68);
+ const d=stops[start]+(stops[end]-stops[start])*fraction;
+ if(d>stops[0]){
+   style(blue,a*.72,1.8);path(0,stops[0],d);ctx.stroke()
+ }
+ if(fraction>0&&fraction<1){
+   const [px,py]=sample(d);style(blue,a);circle(px,py,4/S);ctx.fill()
+ }
+ for(let i=0;i<6;i++){
+   const sign=i<3?-1:1,v=1-i%3,x=sign*(v?300:480),y=v*180;
+   style(blue,.64*a,.9,[3,3]);line(x,y,sign*300,v*(228+14/S));
+   style(ink,a);ctx.beginPath();ctx.arc(x,y,6/S,0,2*pi);ctx.fill();
+   style(blue,a,1.3);circle(x,y,5/S);
+   if(i<=active)ctx.fill();
+   if(active===i){circle(x,y,(10+1.6*Math.sin(t*3))/S)}
+ }
+}
+function style(color,alpha,width=1,dash=[]){
+ ctx.strokeStyle=ctx.fillStyle=color;ctx.globalAlpha=clamp(alpha);ctx.lineWidth=width/S;ctx.setLineDash(dash.map(d=>d/S))
+}
+function line(x,y,a,b,f=1){
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(a-x)*f,y+(b-y)*f);ctx.stroke()
+}
+function circle(x,y,r,f=1,angle=0){
+ ctx.beginPath();ctx.arc(x,y,r,angle,angle+2*pi*f);ctx.stroke()
+}
+function mark(x,y,r){line(x-r,y,x+r,y);line(x,y-r,x,y+r)}
+function text(str,x,y,alpha){
+ ctx.font=(Math.min(13,Math.max(portrait?11:9,10*S))/S)+'px Menlo,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+ style(blue,alpha);ctx.strokeStyle=ink;ctx.lineWidth=3/S;ctx.strokeText(str,x,y);ctx.fillText(str,x,y)
+}
+function path(offset,from,to){
+ ctx.beginPath();
+ for(let i=0,n=Math.max(2,Math.ceil(Math.abs(to-from)/2));i<=n;i++){
+  const [x,y,nx,ny]=sample((from+(to-from)*i/n+L)%L);
+  ctx.lineTo(x+offset*nx,y+offset*ny)
+ }
+}
+function axes(f){
+ const reach=(portrait?H:W)/S,up=H/S;
+ style(white,.13*f,.8);
+ for(const x of [-520,-300,0,300,520])line(x,-up,x,up,f);
+ for(const y of [-220,-140,140,220])line(-reach,y,reach,y,f);
+ style(blue,.37*f,.9,[9,5,2,5]);line(-reach,0,reach,0,f);
+ style(white,.17*f,.8,[2,6]);
+ for(const x of [-192,192])line(x,-up,x,up,f);
+}
+function geometry(f,weight){
+ for(const sign of [-1,1]){
+  const cx=300*sign;
+  for(const r of [140,180,220]){
+   style(r===180?blue:white,(r===180?.34:.24)*weight,1,r===180?[5,5]:[]);
+   circle(cx,0,r,f,-pi/2)
+  }
+  style(blue,.67*f*weight,1);mark(cx,0,10/S);circle(cx,0,3/S);
+  style(white,.23*f*weight,.8);
+  for(const v of [-1,1]){
+   style(white,.23*f*weight,.8);line(cx,0,sign*137.25,v*217,f);
+   style(blue,.58*f*weight,1);circle(sign*192,v*144,3/S);
+   style(white,.23*f*weight,.8)
+  }
+ }
+ style(white,.20*f*weight,.8,[5,6]);
+ for(const s of [-1,1])line(-400,s*300,400,-s*300,f)
+}
+function dimensions(f){
+ if(f<=0)return;
+ if(portrait){
+   ctx.save();ctx.rotate(-tilt);
+   const cx=300*Math.cos(tilt),cy=300*Math.sin(tilt);
+   const edge=W/(2*S)-27/S;
+   function leader(x,y,r,side,caption){
+     const x1=x+side*.8*r,y1=y+side*.6*r;
+     const end=side*edge;
+     style(blue,.7*f,1);
+     line(x,y,x1,y1,f);line(x1,y1,end,y1,f);
+     line(x1,y1,x1-side*10,y1-side*2);line(x1,y1,x1-side*5,y1-side*9);
+     text(caption,end-side*17/S,y1-10/S,.95*f)
+   }
+     f*=1-ease(progress*3);style(blue,.7*f,1);line(cx,cy,cx-93,cy+154,f);line(cx-93,cy+154,-edge,cy+154,f);
+     line(cx-93,cy+154,cx-85,cy+148);line(cx-93,cy+154,cx-91,cy+144);
+     text('R180',-edge+17/S,cy+154-10/S,.95*f)
+   leader(-cx,-cy,140,1,'R140');
+   style(blue,.58*f,.9);circle(0,0,103,.20483,tilt-.643501);
+   text('73.74°',143*Math.cos(tilt),143*Math.sin(tilt),.94*f);
+   style(white,.16*f,.8,[3,5]);
+   for(const side of [-1,1]){
+     const y=side*(cy-220);
+     line(-W/S,y,W/S,y,f);line(side*cx,side*cy,side*cx,y,f)
+     style(blue,.54*f,.9);mark(side*cx,y,5/S);
+     style(white,.16*f,.8,[3,5])
+   }
+   ctx.restore();return
+ }
+ const y=-252;
+ style(blue,.57*f,.9);line(-300,y,300,y,f);line(300,-266,300,-208);line(-300,-266,-300,-208);
+ for(const x of [-300,300])line(x-5,y+5,x+5,y-5);
+ text('600',0,y-11/S,f*.86);
+ const a=300+180*.8,b=-180*.6;
+ style(blue,.68*f,.9);line(300,0,a,b,f);line(a,b,475,b,f);line(a-7,b+1,a,b);line(a,b,a-3,b+7);
+ text('R180',mobile?435:451,b-12/S,.92*f);
+ if(mobile)return;
+ style(blue,.55*f,.85);
+ line(300,140,300,220,f);line(295,145,305,135);line(295,225,305,215);
+ text('80',322,180,.9*f);
+ style(blue,.36*f,.9);circle(0,0,108,.205,-.644);
+ text('73.74°',142,13/S,.9*f)
+}
+function ribbon(f){
+ if(f<=0)return;
+ const end=-half*.5+L*f;
+ for(const offset of [-40,40]){
+   style(white,mode===0?.54:.67,1.25);
+   path(offset,-half*.5,Math.min(end,half-72));ctx.stroke();
+   if(end>half+72){path(offset,half+72,end);ctx.stroke()}
+ }
+ if(mode===0){
+   style(blue,.21,.8);
+   for(let i=0;i<320;i++){
+     let d=i*L/320;if(Math.abs(d-half)<70)continue;
+     const [x,y,nx,ny]=sample(d);
+     line(x-39*nx,y-39*ny,x+39*nx+ny*27,y+39*ny-nx*27)
+   }
+ }
+ style(blue,.42,.8,[8,6]);path(0,-half*.5,Math.min(end,half-72));ctx.stroke();if(end>half+72){path(0,half+72,end);ctx.stroke()}
+ if(f<1){
+  const [x,y]=sample((end+L)%L);style(blue,.95,1);mark(x,y,10/S);circle(x,y,5/S)
+ }
+}
+let seed=479;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const dots=Array.from({length:39000},()=>[random(),(random()+random()+random()-1.5)*50,.052+.021*random(),random()*6.28,random()]);
+function grains(){
+ const n=Math.min(dots.length,Math.floor(31000*S+4000));
+ for(let k=0;k<n;k++){
+   const [start,w,speed,phase,u]=dots[k],pos=(start+t*speed)%1;
+   const [x,y,nx,ny]=curve[Math.floor(pos*N)];
+   const drift=Math.sin(phase+t*.84+pos*4*pi);
+   const off=w*(1+.16*drift)+drift*4+(u>.91?drift*57:0);
+   const fade=pos>.25&&pos<.75?ease((Math.abs(pos-.5)*L-14)/60):1;
+   const r=(.65+u*1.35)*Math.max(.53,Math.sqrt(S))/S;
+   ctx.fillStyle=k%9===0?blue:white;ctx.globalAlpha=(.13+.32*u)*fade;
+   ctx.fillRect(x+nx*off,y+ny*off,r,r)
+ }
+}
+function render(){
+ ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=1;ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);
+ ctx.translate(X,Y);ctx.scale(S,S);ctx.rotate(tilt);
+ const clock=Math.max(reduced.matches?7:t*1.6,7*ease(progress*3));
+ const stage=(at,len)=>mode===1?ease((clock-at)/len):1;
+ axes(stage(0,.92));geometry(stage(.57,1.48),1-.65*progress);
+ if(mode===2)grains();else ribbon(stage(1.7,3.8));
+ dimensions(stage(4.5,1.15)*(1-progress));
+ if(mode===1&&clock>5.6&&progress<1){
+   const f=(clock-5.6)%10/10,fade=1-progress;
+   style(blue,.78*fade*Math.sin(pi*f),1.6);path(0,f*L-130,f*L);ctx.stroke();
+   const [x,y]=sample(f*L);style(blue,.85*fade*Math.sin(pi*f),1);circle(x,y,4/S);mark(x,y,8/S);
+   style(blue,.56*fade*Math.sin(pi*f),1);circle(300,0,180,.18,-2*pi*f)
+ }
+ if(mode===0){
+  const v=(t%16)/16;style(blue,.55*Math.sin(pi*v),1.35);
+  circle(300,0,180,.18,2*pi*v);
+ }
+ if(progress<(portrait ? .78 : .5))wordmark(clock);if(progress>.32)annotate()
+}
+function tick(now){
+ if(document.hidden||reduced.matches)return;
+ if(lastOffset<7&&now-last>30){t+=Math.min(.09,(now-last)/1000);last=now;render()}
+ frame=requestAnimationFrame(tick)
+}
+function sync(){
+ cancelAnimationFrame(frame);last=performance.now();
+ render();if(!reduced.matches&&!document.hidden)frame=requestAnimationFrame(tick)
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+reduced.addEventListener('change',sync);
+function jump(end){scroller.scrollTo({top:end?scrollUnit():0,behavior:reduced.matches?'instant':'smooth'})}
+$('#explore').onclick=()=>jump(true);$('#back').onclick=()=>location.assign('../');
+$('#next').onclick=()=>choose(active+1);$('#prev').onclick=()=>choose(active-1);
+window.onkeydown=e=>{
+ if(e.target.matches('select,textarea,input')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='i')$('#theme').click();
+ if(!$('#cycle').inert&&e.target.tagName!=='INPUT'&&['ArrowRight','ArrowLeft'].includes(e.key))choose(active+(e.key==='ArrowRight'?1:-1))
+};
+window.onresize=()=>{
+ if(H!==scroller.clientHeight&&lastOffset<=7)scroller.scrollTop=(lastOffset-1)*scroller.clientHeight;
+ resize();updateSample()
+};scroller.onscroll=layout;document.onvisibilitychange=sync;
+$('#returnCycle').onclick=()=>choose(5);
+const statuses=['To do','In progress','Done'];
+const initial=[
+ ['LP-41','Add keyboard shortcuts','Liv',0],
+ ['LP-42','Show overdue issues','Sam',0],
+ ['LP-43','Save the selected view','Alex',1],
+ ['LP-44','Improve search results','Liv',1],
+ ['LP-45','Fix empty list layout','Sam',2],
+ ['LP-46','Update release notes','Alex',2]
+].map(([id,title,owner,status])=>({id,title,owner,status}));
+let issues=initial,board=true,dragged=null;
+const groupByStatus=rows=>statuses.map((_,status)=>rows.filter(row=>row.status===status));
+const moveIssue=(rows,id,status)=>rows.map(row=>row.id===id?{...row,status}:row);
+function moveTicket(id,status,focus=false){
+ const issue=issues.find(row=>row.id===id);
+ if(!issue||!statuses[status]||status===issue.status)return;
+ issues=moveIssue(issues,id,status);
+ renderTracker(id+' · '+statuses[issue.status]+' → '+statuses[status]);
+ if(active===2||active===4)updateSample();
+ if(focus)$('#status-'+id).focus({preventScroll:true})
+}
+function ticket(row){
+ const el=document.createElement('div');el.className='ticket';el.draggable=board;
+ el.innerHTML='<div class="meta">'+row.id+' · '+row.owner+'</div><strong>'+row.title+'</strong><select id="status-'+row.id+'" aria-label="Status of '+row.id+'">'+statuses.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select>';
+ const menu=el.querySelector('select');menu.value=row.status;
+ menu.onchange=()=>moveTicket(row.id,Number(menu.value),true);
+ el.ondragstart=e=>{dragged=row.id;e.dataTransfer.setData('text/plain',row.id);e.dataTransfer.effectAllowed='move'};
+ el.ondragend=clearDrag;return el
+}
+function clearDrag(){
+ dragged=null;document.querySelectorAll('.lane.over').forEach(l=>l.classList.remove('over'))
+}
+function renderTracker(message){
+ const tracker=$('#tracker');tracker.replaceChildren();tracker.className=board?'board':'list';
+ $('#boardView').setAttribute('aria-pressed',board);$('#listView').setAttribute('aria-pressed',!board);
+ if(board)groupByStatus(issues).forEach((rows,i)=>{
+   const lane=document.createElement('div');lane.className='lane';
+   lane.innerHTML='<h4><div><i></i>'+statuses[i]+'</div><span>0'+rows.length+'</span></h4>';
+   lane.append(...rows.map(ticket));tracker.append(lane);
+   lane.ondragover=e=>{if(dragged){e.preventDefault();lane.classList.add('over')}};
+   lane.ondragleave=e=>{if(!lane.contains(e.relatedTarget))lane.classList.remove('over')};
+   lane.ondrop=e=>{e.preventDefault();moveTicket(dragged,i);clearDrag()}
+ });else tracker.append(...issues.map(ticket));
+ $('#activity').textContent=message||(board?'Drag an issue or use its status menu.':'Change a status here to update the board.')
+}
+$('#boardView').onclick=()=>{board=true;renderTracker()};
+$('#listView').onclick=()=>{board=false;renderTracker()};
+$('#resetDemo').onclick=()=>{board=true;added=false;issues=initial;renderTracker('Sample issues restored.');updateSample()};
+let checkSummary;
+function runChecks(){
+ const grouped=groupByStatus(issues).flat();
+ const first=issues[0],target=(first.status+1)%3;
+ const moved=moveIssue(issues,first.id,target);
+ const found=groupByStatus(moved)[target].find(row=>row.id===first.id);
+ const checks=[
+ [grouped.length===issues.length&&issues.every(row=>grouped.filter(r=>r.id===row.id).length===1),'Each issue appears exactly once'],
+ [found&&moved[0].status===target,'List and board agree after a move'],
+ [found&&found.title===first.title&&found.owner===first.owner,'Title and owner stay intact']
+ ];
+ checkSummary=checks.every(([pass])=>pass)?'3/3 model checks passed · Ready for review':'Changes required';
+ return checks
+}
+const sampleDiff='issue-tracker.js\n- tracker.append(...issues.map(ticket))\n+ if (board) {\n+   groupByStatus(issues).forEach(renderLane)\n+ } else {\n+   tracker.append(...issues.map(ticket))\n+ }';
+let added=false,approved=false,preview=false,before=0;
+const request={id:'LP-47',title:'Filter issues by owner',owner:'Sam',status:0};
+const titles=['kanban.md','Implementation plan','tracker.js','kanban.test.js','Pull request #18','Team feedback'];
+function updateSample(){
+ const screen=$('#screen'),views=$('#views'),note=$('#note');
+ $('#sample .bar b').textContent=titles[active];
+ views.replaceChildren();screen.replaceChildren();note.replaceChildren();
+ screen.scrollTop=0;
+ function button(parent,title,fn,pressed){
+   const b=document.createElement('button');b.textContent=title;b.onclick=fn;
+   if(pressed!==undefined)b.setAttribute('aria-pressed',pressed);
+   parent.append(b)
+ }
+ function tabs(labels,selected,change){
+   labels.forEach((label,i)=>button(views,label,()=>{
+     change(i);updateSample();views.children[i].focus({preventScroll:true})
+   },selected===i))
+ }
+ function content(html){screen.innerHTML='<div class="artifact">'+html+'</div>'}
+ function diff(){
+   content('<div class="file">@@ renderTracker · view selection</div><pre class="patch">'+
+   sampleDiff.split('\n').slice(1).map(l=>'<span class="'+(l.startsWith('+')?'plus':'minus')+'">'+l+'</span>').join('')+'</pre>')
+ }
+ function app(list){
+   const rows=issues.filter(r=>r.id!==request.id);
+   if(list){
+     content(rows.map(r=>'<div class="row"><b>'+r.title+'</b><small>'+statuses[r.status]+'</small></div>').join(''));return
+   }
+   screen.innerHTML='<div class="draftBoard">'+groupByStatus(rows).map((group,i)=>'<div><strong>'+statuses[i]+'</strong>'+group.map(r=>'<div class="slip"><small>'+r.id+' · '+r.owner+'</small>'+r.title+'</div>').join('')+'</div>').join('')+'</div>'
+ }
+ switch(active){
+ case 0:
+   views.textContent='LP-40';
+   content('<div class="file"># Feature request</div><h3>Add a Kanban view</h3><div class="lede">I want to move work between stages without opening each issue.</div><div class="file">## Acceptance criteria</div><ul><li>Show each issue in one column.</li><li>Keep list and board status in sync.</li><li>Preserve the title and owner on every move.</li></ul>');
+   note.textContent='Sample specification · 3 criteria';break;
+ case 1:
+   views.textContent='LP-40';
+   content('<div class="tree"><b>Issue store</b><svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0V12H75V24M150 12H225V24"/></svg><div><b>List</b><b>Board</b></div></div><ol><li>Group issues by status.</li><li>Render one column per group.</li><li>Route drag and menu changes through the same update.</li></ol>');
+   note.textContent='One data source · Two views';break;
+ case 2:
+   tabs(['Diff','Preview'],Number(preview),i=>preview=!!i);
+   if(preview)app(false);else diff();
+   note.textContent=preview?'Board preview · Sample issues':'Illustrative patch · tracker.js';break;
+ case 3:{
+   const checks=runChecks();
+   views.textContent='Local run';
+   content('<div class="file">Issue model / '+issues.length+' records</div>'+checks.map(([pass,label])=>'<div class="test"><b class="'+(pass?'plus':'minus')+'">'+(pass?'PASS':'FAIL')+'</b>'+label+'</div>').join(''));
+   note.textContent=checks.filter(c=>c[0]).length+' of '+checks.length+' passed';
+   button(note,'Run again ↵',()=>{updateSample();note.querySelector('button').focus({preventScroll:true});if(!reduced.matches)screen.animate([{opacity:.35},{opacity:1}],{duration:320})});break
+ }
+ case 4:
+   tabs(['Summary','Before','After'],before,i=>before=i);
+   if(before)app(before===1);
+   else content('<div class="file">kanban → main</div><h3>Add a board to Issues</h3><div class="lede">Switch views without copying issues. Both controls update the same record.</div><div class="row">Model checks <small>'+checkSummary.split(' · ')[0]+'</small></div><div class="row">Review <small>'+(approved?'Approved locally':'Awaiting review')+'</small></div>');
+   note.textContent='Sample pull request';
+   button(note,approved?'Undo approval':'Approve demo',()=>{approved=!approved;updateSample();note.querySelector('button').focus({preventScroll:true})});break;
+ case 5:
+   views.textContent='Sample';
+   content('<div class="file">Team retrospective</div><blockquote>“The board helps at standup. Can I see just the issues assigned to me?”</blockquote><div class="file">'+(added?'Backlog · LP-47':'Proposed follow-up')+'</div><h3>Filter issues by owner</h3><div class="lede">Apply the selected owner to both views. Clear the filter to see all issues.</div>');
+   note.textContent=added?'LP-47 · To do':'New request';
+   button(note,added?'Try board ↓':'Add to backlog',()=>{
+     if(added){choose(6);return}
+     added=true;issues=[...issues,request];renderTracker('LP-47 added to the backlog.');updateSample();note.querySelector('button').focus({preventScroll:true})
+   });break
+ }
+}
+renderTracker();runChecks();
+mode=1;appearance();resize();sync()
+function reachSimulator(){
+ const track=$('#runway'),rect=track.getBoundingClientRect();
+ const delta=track.classList.contains('tall')?rect.top:rect.top+(rect.height-scroller.clientHeight)/2;
+ scroller.scrollTop+=delta;layout();$('#simulator').focus({preventScroll:true})
+}
+$('#shortcut').onclick=e=>{e.preventDefault();reachSimulator()};
+if(location.hash==='#simulator')window.addEventListener('load',()=>requestAnimationFrame(reachSimulator));
+if(location.hash==='#factoryCode')window.addEventListener('load',()=>requestAnimationFrame(()=>{
+ scroller.scrollTop+=$('#factoryCode').getBoundingClientRect().top;layout()
+}))
+</script><script src="../js-yaml.min.js"></script><link rel="stylesheet" href="../pin.css?v=4">
+<dialog id="inspect" aria-labelledby="panelLabel"><div class="runBar"><span id="panelLabel"></span><button id="dismiss">Close ✕</button></div>
+<div id="bigMap"></div><form id="change"><textarea spellcheck="false" autocapitalize="off" wrap="off" aria-label="Edit workflow YAML" id="draft"></textarea><p id="warning" role="alert"></p><div class="runBar"><button type="button" id="restore">Restore example</button><button>Apply &amp; restart →</button></div></form></dialog>
+<script src="../workflow.js?v=10"></script><script src="../pin.js?v=4"></script></html>
